@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>One★_Js 아침 10분 타자 교실 | 프리플로우 AK68 에디션</title>
+<style>
+  @font-face {
+    font-family: 'JuaLocal';
+    src: url('./fonts/Jua-Regular.ttf') format('truetype');
+    font-display: swap;
+  }
+
+  :root {
+    --bg-sky: #EEF5FC;
+    --bg-card: #FFFFFF;
+    --primary: #2B6CB0;
+    --primary-light: #EBF4FF;
+    --accent-coral: #E05A47;
+    --accent-green: #2F9E66;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+
+    /* 프리플로우 AK68 밀키화이트 & 버터옐로우 테마 */
+    --ak-case-outer: #F6F5F0;
+    --ak-case-border: #D9D6CC;
+    --ak-plate: #CCC8BC;
+    --ak-key-top: #FDFDFB;
+    --ak-key-side: #DFDCD2;
+    --ak-key-border: #C5C1B5;
+    --ak-legend: #D98A1E;       /* AK68 특유의 따뜻한 앰버 오렌지 각인 */
+    --ak-legend-sub: #C87D18;
+    --ak-yellow-top: #FCE38A;   /* AK68 버터 옐로우 포인트 키캡 */
+    --ak-yellow-side: #DFC158;
+    --ak-yellow-border: #C9A93E;
+    --ak-yellow-legend: #B86E0B;
+
+    /* 가이드 하이라이트 */
+    --hl-next-bg: #3B82F6;
+    --hl-next-side: #1D4ED8;
+    --hl-shift-bg: #10B981;
+    --hl-shift-side: #047857;
+    --hl-warn-bg: #F97316;
+    --hl-warn-side: #C2410C;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    background: linear-gradient(160deg, #EAF3FC 0%, #F7FAFC 55%, #FFFDF5 100%);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+  }
+
+  .cute-font {
+    font-family: 'JuaLocal', 'Jua', 'Malgun Gothic', sans-serif;
+  }
+
+  /* ================= 상단 헤더 ================= */
+  .top-header {
+    background: #FFFFFF;
+    border-bottom: 2px solid #E2E8F0;
+    padding: 10px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .trademark-pill {
+    background: linear-gradient(135deg, #2B6CB0, #3B82F6);
+    color: #FFF;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.28);
+  }
+
+  .trademark-pill .star {
+    color: #FDE047;
+  }
+
+  .brand-title {
+    font-size: 21px;
+    color: #1E3A5F;
+    letter-spacing: -0.3px;
+  }
+
+  .brand-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tool-btn {
+    border: 1.5px solid #CBD5E1;
+    background: #F8FAFC;
+    color: #334155;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+    text-decoration: none;
+  }
+
+  .tool-btn:hover {
+    background: #EFF6FF;
+    border-color: #93C5FD;
+    color: #1D4ED8;
+  }
+
+  .tool-btn.active {
+    background: #EFF6FF;
+    border-color: #3B82F6;
+    color: #1D4ED8;
+  }
+
+  /* ================= 메인 레이아웃 (화면 꽉 차게 풀와이드) ================= */
+  .app-shell {
+    display: grid;
+    grid-template-columns: 268px minmax(0, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 8px 12px 10px;
+    flex: 1;
+  }
+
+  .app-shell.sidebar-collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell.sidebar-collapsed .sidebar {
+    display: none;
+  }
+
+  @media (max-width: 1080px) {
+    .app-shell {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ================= 좌측 날짜별 누계 사이드바 ================= */
+  .sidebar {
+    background: var(--bg-card);
+    border-radius: 18px;
+    border: 1.5px solid #E2E8F0;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    max-height: calc(100vh - 92px);
+  }
+
+  .archive-summary {
+    background: linear-gradient(135deg, #EFF6FF 0%, #FEFCE8 100%);
+    border: 1.5px solid #BFDBFE;
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+
+  .archive-summary h3 {
+    font-size: 14px;
+    color: #1E40AF;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    text-align: center;
+  }
+
+  .sum-box {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    padding: 6px 4px;
+    border: 1px solid #DBEAFE;
+  }
+
+  .sum-box .num {
+    font-size: 17px;
+    font-weight: 800;
+    color: #1D4ED8;
+  }
+
+  .sum-box .lbl {
+    font-size: 11px;
+    color: #64748B;
+    margin-top: 1px;
+  }
+
+  .special-modes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .special-btn {
+    width: 100%;
+    text-align: left;
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: 1.5px solid #E2E8F0;
+    background: #F8FAFC;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+
+  .special-btn:hover {
+    border-color: #93C5FD;
+    background: #F0F7FF;
+  }
+
+  .special-btn.selected {
+    background: #1D4ED8;
+    color: #FFFFFF;
+    border-color: #1D4ED8;
+  }
+
+  .special-btn .badge {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: rgba(59, 130, 246, 0.14);
+    color: #1D4ED8;
+  }
+
+  .special-btn.selected .badge {
+    background: rgba(255, 255, 255, 0.25);
+    color: #FFF;
+  }
+
+  .date-list-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    padding: 2px 4px;
+  }
+
+  .date-list {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+    padding-right: 3px;
+  }
+
+  .date-item {
+    border: 1.5px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: pointer;
+    background: #FFFFFF;
+    transition: all 0.15s;
+  }
+
+  .date-item:hover {
+    border-color: #93C5FD;
+    background: #F8FBFF;
+  }
+
+  .date-item.selected {
+    border-color: #2563EB;
+    background: #EFF6FF;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+  }
+
+  .date-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #1E293B;
+  }
+
+  .new-tag {
+    background: #EF4444;
+    color: #FFF;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 99px;
+    font-weight: 800;
+  }
+
+  .date-item-words {
+    font-size: 11.5px;
+    color: #64748B;
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .date-item-stars {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #64748B;
+  }
+
+  .stars-row span {
+    color: #CBD5E1;
+    font-size: 13px;
+  }
+
+  .stars-row span.done {
+    color: #F59E0B;
+  }
+
+  .file-upload-box {
+    border-top: 1px dashed #CBD5E1;
+    padding-top: 9px;
+    display: flex;
+    gap: 6px;
+  }
+
+  /* ================= 우측 메인 타자 스테이지 ================= */
+  .main-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* 모드 탭 & 실시간 계기판 */
+  .top-controls-card {
+    background: var(--bg-card);
+    border: 1.5px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+  }
+
+  .mode-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mode-tab {
+    border: 1.5px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #475569;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .mode-tab:hover {
+    background: #EFF6FF;
+    color: #1D4ED8;
+  }
+
+  .mode-tab.active {
+    background: #2563EB;
+    border-color: #2563EB;
+    color: #FFFFFF;
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+  }
+
+  .stats-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 6px 13px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .stat-pill .s-label {
+    font-size: 11.5px;
+    color: #64748B;
+    font-weight: 700;
+  }
+
+  .stat-pill .s-val {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0F172A;
+  }
+
+  .stat-pill .s-val.speed {
+    color: #2563EB;
+  }
+
+  .stat-pill .s-val.acc {
+    color: #16A34A;
+  }
+
+  /* ================= 한컴타자 스타일 연습 화면 ================= */
+  .screen-card {
+    background: var(--bg-card);
+    border: 2px solid #DBEAFE;
+    border-radius: 20px;
+    padding: 18px 24px 16px;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-track {
+    height: 7px;
+    background: #E2E8F0;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3B82F6, #F59E0B);
+    width: 10%;
+    transition: width 0.25s ease;
+  }
+
+  .stage-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #64748B;
+  }
+
+  .cat-badge {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-weight: 800;
+    font-size: 12px;
+  }
+
+  .next-queue {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #64748B;
+  }
+
+  .queue-chip {
+    background: #F1F5F9;
+    padding: 2px 9px;
+    border-radius: 8px;
+    color: #475569;
+    font-weight: 700;
+  }
+
+  /* 제시어 디스플레이 */
+  .prompt-stage {
+    text-align: center;
+    padding: 8px 10px 12px;
+  }
+
+  .target-display {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 14px;
+    background: #F8FAFC;
+    border: 1.5px dashed #CBD5E1;
+  }
+
+  .target-display.sentence-mode {
+    font-size: 26px;
+    letter-spacing: 0.3px;
+    width: 100%;
+    max-width: 860px;
+    text-align: left;
+    padding: 12px 20px;
+  }
+
+  .ch-ok {
+    color: #16A34A;
+  }
+
+  .ch-err {
+    color: #DC2626;
+    background: #FEE2E2;
+    border-radius: 4px;
+    text-decoration: underline wavy #DC2626;
+  }
+
+  .ch-cur {
+    color: #1D4ED8;
+    border-bottom: 3px solid #3B82F6;
+  }
+
+  .ch-wait {
+    color: #1E293B;
+  }
+
+  /* 어휘 학습 보조 카드 (한자 훈음 + 뜻 + 영어 매칭) */
+  .vocab-helper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 6px 0 12px;
+  }
+
+  .hanja-pill {
+    background: #F0F7FF;
+    color: #1E40AF;
+    border: 1px solid #BFDBFE;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .hanja-pill.pure-ko {
+    background: #ECFDF5;
+    color: #047857;
+    border-color: #A7F3D0;
+  }
+
+  .meaning-pill {
+    background: #FEFCE8;
+    color: #854D0E;
+    border: 1px solid #FDE68A;
+    padding: 4px 13px;
+    border-radius: 99px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .pair-pill {
+    background: #FFF1F2;
+    color: #BE123C;
+    border: 1px solid #FECDD3;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .speak-mini-btn {
+    border: 1px solid #CBD5E1;
+    background: #FFF;
+    border-radius: 99px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #334155;
+  }
+
+  .speak-mini-btn:hover {
+    background: #EFF6FF;
+    color: #1D4ED8;
+  }
+
+  /* 입력창 */
+  .input-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .typing-input {
+    width: 100%;
+    font-size: 24px;
+    font-weight: 700;
+    padding: 11px 20px;
+    border-radius: 14px;
+    border: 2.5px solid #3B82F6;
+    background: #FFFFFF;
+    color: #0F172A;
+    text-align: center;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .typing-input.sentence-mode {
+    font-size: 21px;
+    text-align: left;
+  }
+
+  .typing-input.has-error {
+    border-color: #EF4444;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.14);
+  }
+
+  /* 한영 전환 & 손가락 안내 배너 */
+  .guide-strip {
+    margin-top: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    min-height: 32px;
+  }
+
+  .finger-guide-badge {
+    background: #1E293B;
+    color: #FFFFFF;
+    padding: 5px 15px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .finger-guide-badge .key-chip {
+    background: #FDE047;
+    color: #0F172A;
+    padding: 1px 8px;
+    border-radius: 6px;
+    font-weight: 900;
+  }
+
+  .ime-warning {
+    background: #FFF7ED;
+    border: 1.5px solid #FB923C;
+    color: #C2410C;
+    padding: 5px 14px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 800;
+    animation: pulseWarn 1s infinite alternate;
+  }
+
+  @keyframes pulseWarn {
+    from { transform: scale(1); }
+    to { transform: scale(1.03); }
+  }
+
+  /* ================= 프리플로우 AK68 108키 키보드 시각화 (풀와이드 자동 스케일) ================= */
+  .keyboard-section {
+    background: var(--bg-card);
+    border: 1.5px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 10px 14px 18px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .kb-caption-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #64748B;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .kb-model-tag {
+    font-weight: 800;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .finger-legend {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .fl-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 3px;
+  }
+
+  /* AK68 하우징 프레임 (--u-px 동적 제어로 화면 가로 100% 꽉 채움) */
+  .ak68-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  .ak68-frame {
+    --u-px: 52px;
+    --gap-px: 5px;
+    --key-h: calc(var(--u-px) * 0.94);
+    background: linear-gradient(180deg, #FAF9F5 0%, #ECEAE2 100%);
+    border: 2.5px solid var(--ak-case-border);
+    border-radius: 16px;
+    padding: 12px 14px 16px;
+    box-shadow:
+      0 10px 24px rgba(15, 23, 42, 0.10),
+      inset 0 2px 3px rgba(255, 255, 255, 0.9),
+      inset 0 -3px 6px rgba(0, 0, 0, 0.06);
+    display: inline-flex;
+    gap: 10px;
+    align-items: stretch;
+    position: relative;
+  }
+
+  .hand-overlay-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    overflow: visible;
+  }
+
+  .hand-overlay-svg.hidden {
+    display: none;
+  }
+
+  .ak68-frame.compact-numpad .kb-numpad-cluster {
+    display: none;
+  }
+
+  /* 3대 클러스터 (메인 15u / 내비+롤러 3u / 넘패드 4u) */
+  .kb-main-cluster,
+  .kb-nav-cluster,
+  .kb-numpad-cluster {
+    background: var(--ak-plate);
+    padding: 5px;
+    border-radius: 9px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.14);
+  }
+
+  .kb-row {
+    display: flex;
+    gap: var(--gap-px);
+    margin-bottom: var(--gap-px);
+  }
+
+  .kb-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .kb-row.fn-row {
+    margin-bottom: calc(var(--gap-px) * 1.8);
+  }
+
+  .ak-fn-gap {
+    width: calc(0.75 * var(--u-px) - var(--gap-px) * 0.5);
+    flex-shrink: 0;
+  }
+
+  .ak-key {
+    --u: 1;
+    width: calc(var(--u) * var(--u-px) + (var(--u) - 1) * var(--gap-px));
+    height: var(--key-h);
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--ak-key-top) 80%, #F3F1EA 100%);
+    border: 1px solid var(--ak-key-border);
+    border-bottom: 4px solid var(--ak-key-side);
+    border-radius: 7px;
+    position: relative;
+    padding: 4px 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--ak-legend);
+    font-weight: 800;
+    font-size: clamp(11px, calc(var(--u-px) * 0.25), 16px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    transition: transform 0.05s ease, background 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  /* 버터 옐로우 포인트 키캡 (Esc, Enter, Space, 방향키, 넘패드 Enter) */
+  .ak-key.yellow {
+    background: linear-gradient(180deg, #FFF0A8 0%, var(--ak-yellow-top) 75%, #F5D56E 100%);
+    border-color: var(--ak-yellow-border);
+    border-bottom: 4px solid var(--ak-yellow-side);
+    color: var(--ak-yellow-legend);
+  }
+
+  .ak-key .k-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    line-height: 1.05;
+    font-size: clamp(10.5px, calc(var(--u-px) * 0.24), 15px);
+  }
+
+  .ak-key .k-shift-kr {
+    font-size: clamp(9px, calc(var(--u-px) * 0.20), 13px);
+    opacity: 0.85;
+    color: #B45309;
+  }
+
+  .ak-key .k-bot {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    line-height: 1.05;
+    font-size: clamp(12px, calc(var(--u-px) * 0.28), 18px);
+    color: var(--ak-legend-sub);
+  }
+
+  .ak-key.center-label {
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(10px, calc(var(--u-px) * 0.22), 14px);
+    text-align: center;
+  }
+
+  /* F, J 돌기 표시 */
+  .ak-key.homing::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 11px;
+    height: 2px;
+    border-radius: 2px;
+    background: #D98A1E;
+    opacity: 0.7;
+  }
+
+  /* 손가락 자리 컬러 가이드 오버레이 모드 (AK68 노란 포인트 키캡은 유지) */
+  .show-fingers .ak-key:not(.yellow)[data-finger="LP"] { background: #FCE7F3; }
+  .show-fingers .ak-key:not(.yellow)[data-finger="LR"] { background: #FFEDD5; }
+  .show-fingers .ak-key:not(.yellow)[data-finger="LM"] { background: #FEF9C3; }
+  .show-fingers .ak-key:not(.yellow)[data-finger="LI"] { background: #DCFCE7; }
+  .show-fingers .ak-key:not(.yellow)[data-finger="RI"] { background: #E0F2FE; }
+  .show-fingers .ak-key:not(.yellow)[data-finger="RM"] { background: #EDE9FE; }
+  .show-fingers .ak-key:not(.yellow)[data-finger="RR"] { background: #FFE4E6; }
+  .show-fingers .ak-key:not(.yellow)[data-finger="RP"] { background: #CCFBF1; }
+
+  /* 다음 눌러야 할 키 하이라이트 */
+  .ak-key.hl-next {
+    background: linear-gradient(180deg, #60A5FA 0%, #2563EB 100%) !important;
+    border-color: #1E40AF !important;
+    border-bottom-color: #1E3A8A !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 14px rgba(37, 99, 235, 0.65) !important;
+    transform: translateY(-1px);
+    z-index: 2;
+  }
+  .ak-key.hl-next .k-bot,
+  .ak-key.hl-next .k-shift-kr {
+    color: #FFFFFF !important;
+    opacity: 1;
+  }
+
+  /* Shift 보조 하이라이트 */
+  .ak-key.hl-shift {
+    background: linear-gradient(180deg, #34D399 0%, #059669 100%) !important;
+    border-color: #047857 !important;
+    border-bottom-color: #065F46 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.6) !important;
+  }
+
+  /* 오타/한영키 경고 하이라이트 */
+  .ak-key.hl-warn {
+    background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%) !important;
+    border-color: #C2410C !important;
+    border-bottom-color: #9A3412 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 14px rgba(249, 115, 22, 0.7) !important;
+  }
+
+  /* 실제 물리 키보드 눌림 효과 */
+  .ak-key.pressed {
+    transform: translateY(3px) !important;
+    border-bottom-width: 1px !important;
+    filter: brightness(0.93);
+  }
+
+  /* Esc 옆 4개 세로 LED 인디케이터 (프리플로우 AK68 시그니처) */
+  .ak-led-strip {
+    width: calc(0.5 * var(--u-px));
+    height: var(--key-h);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    background: #EAE8E0;
+    border-radius: 5px;
+    padding: 3px 0;
+  }
+
+  .ak-led-dot {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 7px;
+    font-weight: 800;
+    color: #78716C;
+  }
+
+  .ak-led-dot i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #A8A29E;
+    display: inline-block;
+  }
+
+  .ak-led-dot.on i {
+    background: #22C55E;
+    box-shadow: 0 0 5px #22C55E;
+  }
+
+  /* 내비게이션 클러스터의 AK68 시그니처 듀얼 메탈 롤러 휠 */
+  .ak-roller-row {
+    height: var(--key-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    background: #DCD8CC;
+    border-radius: 6px;
+    margin-bottom: var(--gap-px);
+  }
+
+  .ak-roller {
+    width: calc(var(--u-px) * 0.52);
+    height: calc(var(--key-h) * 0.80);
+    border-radius: 5px;
+    background: repeating-linear-gradient(
+      180deg,
+      #9CA3AF 0px,
+      #F3F4F6 3px,
+      #4B5563 6px
+    );
+    border: 1.5px solid #374151;
+    box-shadow: inset 0 0 4px rgba(0,0,0,0.4), 0 1px 2px rgba(255,255,255,0.7);
+    cursor: pointer;
+    position: relative;
+  }
+
+  .ak-roller:hover {
+    filter: brightness(1.08);
+  }
+
+  .ak-spacer {
+    width: var(--u-px);
+    height: var(--key-h);
+  }
+
+  /* 넘패드 그리드 (2u 세로 + / Enter 지원) */
+  .numpad-grid {
+    display: grid;
+    grid-template-columns: repeat(4, var(--u-px));
+    grid-auto-rows: var(--key-h);
+    gap: var(--gap-px);
+  }
+
+  .numpad-grid .ak-key {
+    width: 100%;
+    height: 100%;
+  }
+
+  .np-tall {
+    grid-row: span 2;
+  }
+
+  .np-wide {
+    grid-column: span 2;
+  }
+
+  /* 완료 축하 모달 */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .result-modal {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 28px 32px;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    border: 3px solid #FDE047;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+  }
+
+  .result-modal h2 {
+    font-size: 28px;
+    color: #1D4ED8;
+    margin-bottom: 6px;
+  }
+
+  .result-score-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 18px 0;
+  }
+
+  .res-box {
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .res-box .big {
+    font-size: 26px;
+    font-weight: 900;
+    color: #2563EB;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 14px;
+  }
+
+  .btn-primary {
+    background: #2563EB;
+    color: #FFF;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: #1D4ED8;
+  }
+
+  .btn-secondary {
+    background: #F1F5F9;
+    color: #334155;
+    border: 1.5px solid #CBD5E1;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<!-- 상단 헤더 -->
+<header class="top-header">
+  <div class="brand-wrap">
+    <span class="trademark-pill cute-font">One<span class="star">★</span>_Js</span>
+    <div>
+      <h1 class="brand-title cute-font">아침 10분 어휘·영어 타자 교실</h1>
+      <p class="brand-sub">제이 삼촌 &amp; 한별 선생님과 함께 매일 10단어 타자 실력도 쑥쑥, 어휘력도 쑥쑥!</p>
+    </div>
+  </div>
+  <div class="toolbar">
+    <button id="btnSidebar" class="tool-btn" type="button" title="왼쪽 날짜 목록 접고 키보드 더 크게 보기">◀ 날짜목록 접기</button>
+    <button id="btnHands" class="tool-btn active" type="button" title="한컴타자 스타일 손가락 모양 가이드">🤚 손모양 ON</button>
+    <button id="btnSound" class="tool-btn active" type="button" title="기계식 키보드 도각도각 타건음">🔊 타건음 ON</button>
+    <button id="btnVoice" class="tool-btn active" type="button" title="영어 단어·예문 원어민 발음 자동 듣기">🗣️ 영어발음 ON</button>
+    <button id="btnFingers" class="tool-btn" type="button" title="손가락 자리 색상 가이드">🖐️ 손가락 색상 OFF</button>
+    <button id="btnNumpad" class="tool-btn active" type="button" title="오른쪽 숫자 키패드 보기/접기">⌨️ AK68 전체보기</button>
+    <a id="linkPdf" class="tool-btn" href="#" target="_blank">📄 오늘의 낱말카드 PDF</a>
+  </div>
+</header>
+
+<!-- 본문 2단 레이아웃 -->
+<div class="app-shell" id="appShell">
+  <!-- 좌측: 날짜별 누적 아카이브 & 복습 보드 -->
+  <aside class="sidebar">
+    <div class="archive-summary">
+      <h3 class="cute-font"><span>📚 나의 누적 학습장</span><span id="updatedBadge" style="font-size:11px;color:#64748B;">자동연동</span></h3>
+      <div class="summary-grid">
+        <div class="sum-box">
+          <div class="num" id="sumDays">0일</div>
+          <div class="lbl">누적 일수</div>
+        </div>
+        <div class="sum-box">
+          <div class="num" id="sumWords">0개</div>
+          <div class="lbl">누적 단어</div>
+        </div>
+        <div class="sum-box">
+          <div class="num" id="sumStars">0★</div>
+          <div class="lbl">완료 스탬프</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="special-modes">
+      <button id="btnAllRandom" class="special-btn" type="button">
+        <span>🎲 전체 누적 랜덤 복습</span>
+        <span class="badge" id="badgeAllCount">10문제</span>
+      </button>
+      <button id="btnWrongNote" class="special-btn" type="button">
+        <span>💪 내가 틀린 단어 복습</span>
+        <span class="badge" id="badgeWrongCount">0개</span>
+      </button>
+    </div>
+
+    <div class="date-list-title">
+      <span>📅 날짜별 복습 선택</span>
+      <span style="font-size:11px;color:#94A3B8;">매일 06시 자동추가</span>
+    </div>
+
+    <div class="date-list" id="dateList"></div>
+
+    <div class="file-upload-box">
+      <label class="tool-btn" style="width:100%;justify-content:center;font-size:12px;">
+        ➕ JSON 단어파일 직접 추가
+        <input id="jsonFileInput" type="file" accept=".json" style="display:none;" multiple />
+      </label>
+    </div>
+  </aside>
+
+  <!-- 우측: 한컴타자 스타일 연습장 + 프리플로우 AK68 키보드 -->
+  <main class="main-stage">
+    <!-- 단계 탭 & 타수 계기판 -->
+    <section class="top-controls-card">
+      <div class="mode-tabs" id="modeTabs">
+        <button class="mode-tab active" data-mode="ko_word" type="button">① 한글 낱말 (10)</button>
+        <button class="mode-tab" data-mode="en_word" type="button">② 영어 낱말 (10)</button>
+        <button class="mode-tab" data-mode="ko_sent" type="button">③ 한글 예문 (10)</button>
+        <button class="mode-tab" data-mode="en_sent" type="button">④ 영어 예문 (10)</button>
+        <button class="mode-tab" data-mode="combo" type="button">⑤ 종합 완주 (40)</button>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill">
+          <span class="s-label">진행</span>
+          <span class="s-val" id="statStep">1 / 10</span>
+        </div>
+        <div class="stat-pill">
+          <span class="s-label">현재 타수</span>
+          <span class="s-val speed" id="statCpm">0 타/분</span>
+        </div>
+        <div class="stat-pill">
+          <span class="s-label">최고 타수</span>
+          <span class="s-val" id="statBestCpm">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="s-label">정확도</span>
+          <span class="s-val acc" id="statAcc">100%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 한컴타자 제시어 & 입력 스테이지 -->
+    <section class="screen-card">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="stage-header-row">
+        <div>
+          <span class="cat-badge" id="curCategory">일상/경제</span>
+          <span id="curDateLabel" style="margin-left:8px;font-weight:700;color:#475569;"></span>
+        </div>
+        <div class="next-queue" id="nextQueue"></div>
+      </div>
+
+      <div class="prompt-stage">
+        <div id="targetDisplay" class="target-display cute-font">물가</div>
+
+        <div class="vocab-helper" id="vocabHelper"></div>
+
+        <div class="input-wrap">
+          <input
+            id="typingInput"
+            class="typing-input"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="여기에 위 글자를 따라 치고 [Enter] 또는 [Space]를 누르세요!"
+          />
+        </div>
+
+        <div class="guide-strip">
+          <div class="finger-guide-badge" id="fingerGuideBadge">
+            <span>👉 지금 누를 키:</span>
+            <span class="key-chip" id="nextKeyChip">시작</span>
+            <span id="nextFingerText">키보드에 손을 올려볼까요? (왼손 ㄹ·ㅇ·ㄴ·ㅁ / 오른손 ㅓ·ㅏ·ㅣ)</span>
+          </div>
+          <div class="ime-warning" id="imeWarning" style="display:none;">
+            💡 <b>[한/영]</b> 키(아이맥·맥북은 <b>CapsLock</b> 또는 <b>한/영</b>)를 눌러 언어를 바꿔주세요!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 프리플로우 AK68 실물 레이아웃 키보드 -->
+    <section class="keyboard-section" id="keyboardSection">
+      <div class="kb-caption-bar">
+        <div class="kb-model-tag">
+          <span>⌨️ 내 키보드: <b>프리플로우 archon AK68</b> (밀키화이트 &amp; 버터옐로우)</span>
+        </div>
+        <div class="finger-legend" id="fingerLegend">
+          <span><i class="fl-dot" style="background:#F472B6;"></i>왼새끼</span>
+          <span><i class="fl-dot" style="background:#FB923C;"></i>왼약지</span>
+          <span><i class="fl-dot" style="background:#FACC15;"></i>왼중지</span>
+          <span><i class="fl-dot" style="background:#4ADE80;"></i>왼검지</span>
+          <span><i class="fl-dot" style="background:#FDE047;border:1px solid #CA8A04;"></i>엄지(스페이스)</span>
+          <span><i class="fl-dot" style="background:#38BDF8;"></i>오른검지</span>
+          <span><i class="fl-dot" style="background:#A78BFA;"></i>오른중지</span>
+          <span><i class="fl-dot" style="background:#FB7185;"></i>오른약지</span>
+          <span><i class="fl-dot" style="background:#2DD4BF;"></i>오른새끼</span>
+        </div>
+      </div>
+
+      <div class="ak68-wrap">
+        <div class="ak68-frame" id="ak68Frame">
+          <!-- 1) 메인 15u 클러스터 -->
+          <div class="kb-main-cluster" id="kbMainCluster"></div>
+
+          <!-- 2) 내비게이션 + AK68 시그니처 듀얼 메탈 롤러 + 노란 방향키 클러스터 -->
+          <div class="kb-nav-cluster" id="kbNavCluster"></div>
+
+          <!-- 3) 우측 넘패드 클러스터 -->
+          <div class="kb-numpad-cluster" id="kbNumpadCluster"></div>
+
+          <!-- 한컴타자 스타일 반투명 손가락 모양 SVG 오버레이 -->
+          <svg id="handOverlaySvg" class="hand-overlay-svg" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 스테이지 완주 축하 모달 -->
+<div class="modal-backdrop" id="resultModal">
+  <div class="result-modal">
+    <div style="font-size:44px;margin-bottom:4px;">🎉⭐🎉</div>
+    <h2 class="cute-font" id="modalTitle">참 잘했어요! 단계 완주!</h2>
+    <p id="modalSub" style="font-size:14px;color:#64748B;">오늘의 어휘와 타자 실력이 한 뼘 더 자랐어요!</p>
+    <div class="result-score-grid">
+      <div class="res-box">
+        <div style="font-size:12px;color:#64748B;font-weight:700;">평균 타수</div>
+        <div class="big" id="resAvgCpm">0 타/분</div>
+      </div>
+      <div class="res-box">
+        <div style="font-size:12px;color:#64748B;font-weight:700;">평균 정확도</div>
+        <div class="big" id="resAvgAcc" style="color:#16A34A;">100%</div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="btnReplayMode" type="button">🔄 한 번 더 연습</button>
+      <button class="btn-primary" id="btnNextMode" type="button">다음 단계로 출발 ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- 매일 아침 06시 자동 누적 생성되는 데이터 스크립트 로드 -->
+<script src="./output/typing_data.js"></script>
+<script>
+(() => {
+  // ==========================================================
+  // 1. 프리플로우 AK68 108키 키보드 레이아웃 정의
+  // ==========================================================
+  const FINGER_NAMES = {
+    LP: '왼손 새끼손가락',
+    LR: '왼손 약지(네번째)',
+    LM: '왼손 중지(가운데)',
+    LI: '왼손 검지(집게)',
+    TH: '엄지손가락',
+    RI: '오른손 검지(집게)',
+    RM: '오른손 중지(가운데)',
+    RR: '오른손 약지(네번째)',
+    RP: '오른손 새끼손가락'
+  };
+
+  const MAIN_ROWS = [
+    // Function Row (Esc 버터옐로우 + AK68 세로 4구 LED + F1~F12)
+    {
+      cls: 'fn-row',
+      items: [
+        { code: 'Escape', top: 'Esc', u: 1, yellow: true, center: true, finger: 'LP' },
+        { type: 'leds' },
+        { code: 'F1', top: 'F1', u: 1, center: true },
+        { code: 'F2', top: 'F2', u: 1, center: true },
+        { code: 'F3', top: 'F3', u: 1, center: true },
+        { code: 'F4', top: 'F4', u: 1, center: true },
+        { type: 'gap', w: 29 },
+        { code: 'F5', top: 'F5', u: 1, center: true },
+        { code: 'F6', top: 'F6', u: 1, center: true },
+        { code: 'F7', top: 'F7', u: 1, center: true },
+        { code: 'F8', top: 'F8', u: 1, center: true },
+        { type: 'gap', w: 29 },
+        { code: 'F9', top: 'F9', u: 1, center: true },
+        { code: 'F10', top: 'F10', u: 1, center: true },
+        { code: 'F11', top: 'F11', u: 1, center: true },
+        { code: 'F12', top: 'F12', u: 1, center: true }
+      ]
+    },
+    // Number Row
+    {
+      items: [
+        { code: 'Backquote', top: '~', bot: '`', u: 1, finger: 'LP' },
+        { code: 'Digit1', top: '!', bot: '1', u: 1, finger: 'LP' },
+        { code: 'Digit2', top: '@', bot: '2', u: 1, finger: 'LR' },
+        { code: 'Digit3', top: '#', bot: '3', u: 1, finger: 'LM' },
+        { code: 'Digit4', top: '$', bot: '4', u: 1, finger: 'LI' },
+        { code: 'Digit5', top: '%', bot: '5', u: 1, finger: 'LI' },
+        { code: 'Digit6', top: '^', bot: '6', u: 1, finger: 'RI' },
+        { code: 'Digit7', top: '&', bot: '7', u: 1, finger: 'RI' },
+        { code: 'Digit8', top: '*', bot: '8', u: 1, finger: 'RM' },
+        { code: 'Digit9', top: '(', bot: '9', u: 1, finger: 'RR' },
+        { code: 'Digit0', top: ')', bot: '0', u: 1, finger: 'RP' },
+        { code: 'Minus', top: '_', bot: '-', u: 1, finger: 'RP' },
+        { code: 'Equal', top: '+', bot: '=', u: 1, finger: 'RP' },
+        { code: 'Backspace', top: '← Backspace', u: 2, center: true, finger: 'RP' }
+      ]
+    },
+    // QWERTY Row
+    {
+      items: [
+        { code: 'Tab', top: 'Tab ⇥', u: 1.5, center: true, finger: 'LP' },
+        { code: 'KeyQ', top: 'Q', shiftKr: 'ㅃ', bot: 'ㅂ', u: 1, finger: 'LP' },
+        { code: 'KeyW', top: 'W', shiftKr: 'ㅉ', bot: 'ㅈ', u: 1, finger: 'LR' },
+        { code: 'KeyE', top: 'E', shiftKr: 'ㄸ', bot: 'ㄷ', u: 1, finger: 'LM' },
+        { code: 'KeyR', top: 'R', shiftKr: 'ㄲ', bot: 'ㄱ', u: 1, finger: 'LI' },
+        { code: 'KeyT', top: 'T', shiftKr: 'ㅆ', bot: 'ㅅ', u: 1, finger: 'LI' },
+        { code: 'KeyY', top: 'Y', bot: 'ㅛ', u: 1, finger: 'RI' },
+        { code: 'KeyU', top: 'U', bot: 'ㅕ', u: 1, finger: 'RI' },
+        { code: 'KeyI', top: 'I', bot: 'ㅑ', u: 1, finger: 'RM' },
+        { code: 'KeyO', top: 'O', shiftKr: 'ㅒ', bot: 'ㅐ', u: 1, finger: 'RR' },
+        { code: 'KeyP', top: 'P', shiftKr: 'ㅖ', bot: 'ㅔ', u: 1, finger: 'RP' },
+        { code: 'BracketLeft', top: '{', bot: '[', u: 1, finger: 'RP' },
+        { code: 'BracketRight', top: '}', bot: ']', u: 1, finger: 'RP' },
+        { code: 'Backslash', top: '|', bot: '\\', u: 1.5, finger: 'RP' }
+      ]
+    },
+    // Home Row (Enter 버터옐로우)
+    {
+      items: [
+        { code: 'CapsLock', top: 'Caps Lock', u: 1.75, center: true, finger: 'LP' },
+        { code: 'KeyA', top: 'A', bot: 'ㅁ', u: 1, finger: 'LP' },
+        { code: 'KeyS', top: 'S', bot: 'ㄴ', u: 1, finger: 'LR' },
+        { code: 'KeyD', top: 'D', bot: 'ㅇ', u: 1, finger: 'LM' },
+        { code: 'KeyF', top: 'F', bot: 'ㄹ', u: 1, finger: 'LI', homing: true },
+        { code: 'KeyG', top: 'G', bot: 'ㅎ', u: 1, finger: 'LI' },
+        { code: 'KeyH', top: 'H', bot: 'ㅗ', u: 1, finger: 'RI' },
+        { code: 'KeyJ', top: 'J', bot: 'ㅓ', u: 1, finger: 'RI', homing: true },
+        { code: 'KeyK', top: 'K', bot: 'ㅏ', u: 1, finger: 'RM' },
+        { code: 'KeyL', top: 'L', bot: 'ㅣ', u: 1, finger: 'RR' },
+        { code: 'Semicolon', top: ':', bot: ';', u: 1, finger: 'RP' },
+        { code: 'Quote', top: '"', bot: "'", u: 1, finger: 'RP' },
+        { code: 'Enter', top: '↵ Enter', u: 2.25, yellow: true, center: true, finger: 'RP' }
+      ]
+    },
+    // Bottom Alpha Row
+    {
+      items: [
+        { code: 'ShiftLeft', top: '⇧ Shift', u: 2.25, center: true, finger: 'LP' },
+        { code: 'KeyZ', top: 'Z', bot: 'ㅋ', u: 1, finger: 'LP' },
+        { code: 'KeyX', top: 'X', bot: 'ㅌ', u: 1, finger: 'LR' },
+        { code: 'KeyC', top: 'C', bot: 'ㅊ', u: 1, finger: 'LM' },
+        { code: 'KeyV', top: 'V', bot: 'ㅍ', u: 1, finger: 'LI' },
+        { code: 'KeyB', top: 'B', bot: 'ㅠ', u: 1, finger: 'LI' },
+        { code: 'KeyN', top: 'N', bot: 'ㅜ', u: 1, finger: 'RI' },
+        { code: 'KeyM', top: 'M', bot: 'ㅡ', u: 1, finger: 'RI' },
+        { code: 'Comma', top: '<', bot: ',', u: 1, finger: 'RM' },
+        { code: 'Period', top: '>', bot: '.', u: 1, finger: 'RR' },
+        { code: 'Slash', top: '?', bot: '/', u: 1, finger: 'RP' },
+        { code: 'ShiftRight', top: '⇧ Shift', u: 2.75, center: true, finger: 'RP' }
+      ]
+    },
+    // Space Row (Space 버터옐로우)
+    {
+      items: [
+        { code: 'ControlLeft', top: 'Ctrl', u: 1.25, center: true, finger: 'LP' },
+        { code: 'MetaLeft', top: 'Win', u: 1.25, center: true, finger: 'LP' },
+        { code: 'AltLeft', top: 'Alt', u: 1.25, center: true, finger: 'TH' },
+        { code: 'Space', top: 'Space (띄어쓰기)', u: 6.25, yellow: true, center: true, finger: 'TH' },
+        { code: 'AltRight', top: '한/영', u: 1.25, center: true, finger: 'TH' },
+        { code: 'Fn', top: 'Fn', u: 1.25, center: true, finger: 'RP' },
+        { code: 'ContextMenu', top: 'Super', u: 1.25, center: true, finger: 'RP' },
+        { code: 'ControlRight', top: 'Ctrl', u: 1.25, center: true, finger: 'RP' }
+      ]
+    }
+  ];
+
+  function renderKeyboard() {
+    const mainEl = document.getElementById('kbMainCluster');
+    mainEl.innerHTML = '';
+    MAIN_ROWS.forEach(row => {
+      const rDiv = document.createElement('div');
+      rDiv.className = 'kb-row' + (row.cls ? ' ' + row.cls : '');
+      row.items.forEach(it => {
+        if (it.type === 'gap') {
+          const g = document.createElement('div');
+          g.className = 'ak-fn-gap';
+          rDiv.appendChild(g);
+          return;
+        }
+        if (it.type === 'leds') {
+          const leds = document.createElement('div');
+          leds.className = 'ak-led-strip';
+          leds.innerHTML = `
+            <span class="ak-led-dot on"><i></i>1</span>
+            <span class="ak-led-dot" id="ledCaps"><i></i>A</span>
+            <span class="ak-led-dot"><i></i>S</span>
+            <span class="ak-led-dot on"><i></i>W</span>
+          `;
+          rDiv.appendChild(leds);
+          return;
+        }
+        rDiv.appendChild(createKeyEl(it));
+      });
+      mainEl.appendChild(rDiv);
+    });
+
+    // 2) 내비게이션 + 듀얼 롤러 + 노란 방향키
+    const navEl = document.getElementById('kbNavCluster');
+    navEl.innerHTML = '';
+    const navRows = [
+      { cls: 'fn-row', items: [{ code: 'PrintScreen', top: 'PrtSc' }, { code: 'ScrollLock', top: 'ScrLk' }, { code: 'Pause', top: 'Pause' }] },
+      { items: [{ code: 'Insert', top: 'Ins' }, { code: 'Home', top: 'Home' }, { code: 'PageUp', top: 'PgUp' }] },
+      { items: [{ code: 'Delete', top: 'Del' }, { code: 'End', top: 'End' }, { code: 'PageDown', top: 'PgDn' }] }
+    ];
+    navRows.forEach(r => {
+      const rDiv = document.createElement('div');
+      rDiv.className = 'kb-row' + (r.cls ? ' ' + r.cls : '');
+      r.items.forEach(it => rDiv.appendChild(createKeyEl({ ...it, u: 1, center: true })));
+      navEl.appendChild(rDiv);
+    });
+
+    // AK68 시그니처 듀얼 메탈 롤러 휠
+    const rollerRow = document.createElement('div');
+    rollerRow.className = 'ak-roller-row';
+    rollerRow.innerHTML = `
+      <div class="ak-roller" id="rollerBright" title="AK68 왼쪽 휠: 손가락 가이드 색상 켜기/끄기"></div>
+      <span style="font-size:9px;font-weight:900;color:#78716C;letter-spacing:0.5px;">AK68</span>
+      <div class="ak-roller" id="rollerVol" title="AK68 오른쪽 볼륨 휠: 타건음 켜기/끄기"></div>
+    `;
+    navEl.appendChild(rollerRow);
+
+    // 방향키 윗줄 (↑ 노란색)
+    const ar1 = document.createElement('div');
+    ar1.className = 'kb-row';
+    const sp1 = document.createElement('div'); sp1.className = 'ak-spacer';
+    const sp2 = document.createElement('div'); sp2.className = 'ak-spacer';
+    ar1.appendChild(sp1);
+    ar1.appendChild(createKeyEl({ code: 'ArrowUp', top: '↑', u: 1, yellow: true, center: true }));
+    ar1.appendChild(sp2);
+    navEl.appendChild(ar1);
+
+    // 방향키 아랫줄 (← ↓ → 노란색)
+    const ar2 = document.createElement('div');
+    ar2.className = 'kb-row';
+    ['ArrowLeft:←', 'ArrowDown:↓', 'ArrowRight:→'].forEach(s => {
+      const [code, lbl] = s.split(':');
+      ar2.appendChild(createKeyEl({ code, top: lbl, u: 1, yellow: true, center: true }));
+    });
+    navEl.appendChild(ar2);
+
+    // 3) 우측 넘패드 클러스터
+    const npEl = document.getElementById('kbNumpadCluster');
+    npEl.innerHTML = '';
+    const mediaRow = document.createElement('div');
+    mediaRow.className = 'kb-row fn-row';
+    [
+      { code: 'MediaCalc', top: '🖩' },
+      { code: 'AudioVolumeMute', top: '🔇' },
+      { code: 'AudioVolumeDown', top: '🔉' },
+      { code: 'AudioVolumeUp', top: '🔊' }
+    ].forEach(it => mediaRow.appendChild(createKeyEl({ ...it, u: 1, center: true })));
+    npEl.appendChild(mediaRow);
+
+    const grid = document.createElement('div');
+    grid.className = 'numpad-grid';
+    const npKeys = [
+      { code: 'NumLock', top: 'Lock' },
+      { code: 'NumpadDivide', top: '÷' },
+      { code: 'NumpadMultiply', top: '×' },
+      { code: 'NumpadSubtract', top: '−' },
+      { code: 'Numpad7', top: '7' },
+      { code: 'Numpad8', top: '8' },
+      { code: 'Numpad9', top: '9' },
+      { code: 'NumpadAdd', top: '+', extraCls: 'np-tall' },
+      { code: 'Numpad4', top: '4' },
+      { code: 'Numpad5', top: '5' },
+      { code: 'Numpad6', top: '6' },
+      { code: 'Numpad1', top: '1' },
+      { code: 'Numpad2', top: '2' },
+      { code: 'Numpad3', top: '3' },
+      { code: 'NumpadEnter', top: 'Enter ↵', yellow: true, extraCls: 'np-tall' },
+      { code: 'Numpad0', top: '0', extraCls: 'np-wide' },
+      { code: 'NumpadDecimal', top: '.' }
+    ];
+    npKeys.forEach(it => {
+      const k = createKeyEl({ ...it, u: 1, center: true });
+      if (it.extraCls) k.classList.add(it.extraCls);
+      grid.appendChild(k);
+    });
+    npEl.appendChild(grid);
+  }
+
+  function createKeyEl(it) {
+    const d = document.createElement('div');
+    d.className = 'ak-key' +
+      (it.yellow ? ' yellow' : '') +
+      (it.center ? ' center-label' : '') +
+      (it.homing ? ' homing' : '');
+    if (it.u) d.style.setProperty('--u', it.u);
+    if (it.code) d.dataset.code = it.code;
+    if (it.finger) d.dataset.finger = it.finger;
+
+    if (it.center) {
+      d.textContent = it.top;
+    } else {
+      d.innerHTML = `
+        <div class="k-top"><span>${it.top || ''}</span><span class="k-shift-kr">${it.shiftKr || ''}</span></div>
+        <div class="k-bot"><span>${it.bot || ''}</span></div>
+      `;
+    }
+    return d;
+  }
+
+  // ==========================================================
+  // 2. 한글 2벌식 자소 분해 & 다음 누를 키 정밀 추적 엔진
+  // ==========================================================
+  const CHO_LIST = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  const JUNG_LIST = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+  const JONG_LIST = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+
+  const COMPOUND_JAMO = {
+    'ㅘ': ['ㅗ','ㅏ'], 'ㅙ': ['ㅗ','ㅐ'], 'ㅚ': ['ㅗ','ㅣ'],
+    'ㅝ': ['ㅜ','ㅓ'], 'ㅞ': ['ㅜ','ㅔ'], 'ㅟ': ['ㅜ','ㅣ'], 'ㅢ': ['ㅡ','ㅣ'],
+    'ㄳ': ['ㄱ','ㅅ'], 'ㄵ': ['ㄴ','ㅈ'], 'ㄶ': ['ㄴ','ㅎ'],
+    'ㄺ': ['ㄹ','ㄱ'], 'ㄻ': ['ㄹ','ㅁ'], 'ㄼ': ['ㄹ','ㅂ'], 'ㄽ': ['ㄹ','ㅅ'],
+    'ㄾ': ['ㄹ','ㅌ'], 'ㄿ': ['ㄹ','ㅍ'], 'ㅀ': ['ㄹ','ㅎ'], 'ㅄ': ['ㅂ','ㅅ']
+  };
+
+  const JAMO_KEY_MAP = {
+    'ㅂ': { code: 'KeyQ', shift: false, label: 'ㅂ (Q)', finger: 'LP' },
+    'ㅃ': { code: 'KeyQ', shift: true,  label: 'ㅃ (Shift + Q)', finger: 'LP' },
+    'ㅈ': { code: 'KeyW', shift: false, label: 'ㅈ (W)', finger: 'LR' },
+    'ㅉ': { code: 'KeyW', shift: true,  label: 'ㅉ (Shift + W)', finger: 'LR' },
+    'ㄷ': { code: 'KeyE', shift: false, label: 'ㄷ (E)', finger: 'LM' },
+    'ㄸ': { code: 'KeyE', shift: true,  label: 'ㄸ (Shift + E)', finger: 'LM' },
+    'ㄱ': { code: 'KeyR', shift: false, label: 'ㄱ (R)', finger: 'LI' },
+    'ㄲ': { code: 'KeyR', shift: true,  label: 'ㄲ (Shift + R)', finger: 'LI' },
+    'ㅅ': { code: 'KeyT', shift: false, label: 'ㅅ (T)', finger: 'LI' },
+    'ㅆ': { code: 'KeyT', shift: true,  label: 'ㅆ (Shift + T)', finger: 'LI' },
+    'ㅛ': { code: 'KeyY', shift: false, label: 'ㅛ (Y)', finger: 'RI' },
+    'ㅕ': { code: 'KeyU', shift: false, label: 'ㅕ (U)', finger: 'RI' },
+    'ㅑ': { code: 'KeyI', shift: false, label: 'ㅑ (I)', finger: 'RM' },
+    'ㅐ': { code: 'KeyO', shift: false, label: 'ㅐ (O)', finger: 'RR' },
+    'ㅒ': { code: 'KeyO', shift: true,  label: 'ㅒ (Shift + O)', finger: 'RR' },
+    'ㅔ': { code: 'KeyP', shift: false, label: 'ㅔ (P)', finger: 'RP' },
+    'ㅖ': { code: 'KeyP', shift: true,  label: 'ㅖ (Shift + P)', finger: 'RP' },
+    'ㅁ': { code: 'KeyA', shift: false, label: 'ㅁ (A)', finger: 'LP' },
+    'ㄴ': { code: 'KeyS', shift: false, label: 'ㄴ (S)', finger: 'LR' },
+    'ㅇ': { code: 'KeyD', shift: false, label: 'ㅇ (D)', finger: 'LM' },
+    'ㄹ': { code: 'KeyF', shift: false, label: 'ㄹ (F)', finger: 'LI' },
+    'ㅎ': { code: 'KeyG', shift: false, label: 'ㅎ (G)', finger: 'LI' },
+    'ㅗ': { code: 'KeyH', shift: false, label: 'ㅗ (H)', finger: 'RI' },
+    'ㅓ': { code: 'KeyJ', shift: false, label: 'ㅓ (J)', finger: 'RI' },
+    'ㅏ': { code: 'KeyK', shift: false, label: 'ㅏ (K)', finger: 'RM' },
+    'ㅣ': { code: 'KeyL', shift: false, label: 'ㅣ (L)', finger: 'RR' },
+    'ㅋ': { code: 'KeyZ', shift: false, label: 'ㅋ (Z)', finger: 'LP' },
+    'ㅌ': { code: 'KeyX', shift: false, label: 'ㅌ (X)', finger: 'LR' },
+    'ㅊ': { code: 'KeyC', shift: false, label: 'ㅊ (C)', finger: 'LM' },
+    'ㅍ': { code: 'KeyV', shift: false, label: 'ㅍ (V)', finger: 'LI' },
+    'ㅠ': { code: 'KeyB', shift: false, label: 'ㅠ (B)', finger: 'LI' },
+    'ㅜ': { code: 'KeyN', shift: false, label: 'ㅜ (N)', finger: 'RI' },
+    'ㅡ': { code: 'KeyM', shift: false, label: 'ㅡ (M)', finger: 'RI' }
+  };
+
+  const ASCII_FINGER_MAP = {
+    KeyQ:'LP', KeyA:'LP', KeyZ:'LP', Digit1:'LP', Backquote:'LP',
+    KeyW:'LR', KeyS:'LR', KeyX:'LR', Digit2:'LR',
+    KeyE:'LM', KeyD:'LM', KeyC:'LM', Digit3:'LM',
+    KeyR:'LI', KeyF:'LI', KeyV:'LI', KeyT:'LI', KeyG:'LI', KeyB:'LI', Digit4:'LI', Digit5:'LI',
+    KeyY:'RI', KeyH:'RI', KeyN:'RI', KeyU:'RI', KeyJ:'RI', KeyM:'RI', Digit6:'RI', Digit7:'RI',
+    KeyI:'RM', KeyK:'RM', Comma:'RM', Digit8:'RM',
+    KeyO:'RR', KeyL:'RR', Period:'RR', Digit9:'RR',
+    KeyP:'RP', Semicolon:'RP', Slash:'RP', Quote:'RP', Minus:'RP', Equal:'RP', BracketLeft:'RP', BracketRight:'RP', Digit0:'RP'
+  };
+
+  const PUNCT_MAP = {
+    ' ': { code: 'Space', shift: false, label: 'Space (띄어쓰기)', finger: 'TH' },
+    '.': { code: 'Period', shift: false, label: '. (마침표)', finger: 'RR' },
+    ',': { code: 'Comma', shift: false, label: ', (쉼표)', finger: 'RM' },
+    '?': { code: 'Slash', shift: true, label: '? (Shift + /)', finger: 'RP' },
+    '!': { code: 'Digit1', shift: true, label: '! (Shift + 1)', finger: 'LP' },
+    '-': { code: 'Minus', shift: false, label: '- (하이픈)', finger: 'RP' },
+    "'": { code: 'Quote', shift: false, label: "' (따옴표)", finger: 'RP' },
+    '"': { code: 'Quote', shift: true, label: '" (Shift + 따옴표)', finger: 'RP' }
+  };
+
+  function charToKeystrokes(ch) {
+    if (!ch) return [];
+    const code = ch.charCodeAt(0);
+    // 완성형 한글 음절 (가~힣)
+    if (code >= 0xAC00 && code <= 0xD7A3) {
+      const offset = code - 0xAC00;
+      const cho = CHO_LIST[Math.floor(offset / 588)];
+      const jung = JUNG_LIST[Math.floor((offset % 588) / 28)];
+      const jong = JONG_LIST[offset % 28];
+      const jamos = [cho];
+      if (COMPOUND_JAMO[jung]) jamos.push(...COMPOUND_JAMO[jung]);
+      else jamos.push(jung);
+      if (jong) {
+        if (COMPOUND_JAMO[jong]) jamos.push(...COMPOUND_JAMO[jong]);
+        else jamos.push(jong);
+      }
+      return jamos.map(j => JAMO_KEY_MAP[j]).filter(Boolean);
+    }
+    // 단독 자모 (조합 중일 때: ㄱ, ㅃ, ㅘ 등)
+    if (COMPOUND_JAMO[ch]) {
+      return COMPOUND_JAMO[ch].map(j => JAMO_KEY_MAP[j]).filter(Boolean);
+    }
+    if (JAMO_KEY_MAP[ch]) {
+      return [JAMO_KEY_MAP[ch]];
+    }
+    // 영문 알파벳
+    if (/[a-zA-Z]/.test(ch)) {
+      const upper = ch.toUpperCase();
+      const isShift = ch !== ch.toLowerCase();
+      const kCode = 'Key' + upper;
+      return [{
+        code: kCode,
+        shift: isShift,
+        label: isShift ? `${upper} (Shift + ${upper})` : upper,
+        finger: ASCII_FINGER_MAP[kCode] || 'RI'
+      }];
+    }
+    // 숫자
+    if (/[0-9]/.test(ch)) {
+      const kCode = 'Digit' + ch;
+      return [{ code: kCode, shift: false, label: ch, finger: ASCII_FINGER_MAP[kCode] || 'LI' }];
+    }
+    if (PUNCT_MAP[ch]) return [PUNCT_MAP[ch]];
+    return [];
+  }
+
+  function countTotalStrokes(str) {
+    let n = 0;
+    for (const ch of str) {
+      const ks = charToKeystrokes(ch);
+      n += ks.length || 1;
+    }
+    return n;
+  }
+
+  function getShiftSide(finger) {
+    // 왼손 키를 누를 땐 오른손 Shift, 오른손 키를 누를 땐 왼손 Shift 안내!
+    return (finger && finger.startsWith('L')) ? 'ShiftRight' : 'ShiftLeft';
+  }
+
+  // 현재 입력값과 목표 문자열을 비교해 다음에 눌러야 할 정확한 키 계산
+  function computeNextKeyAction(target, typed, isKoreanTarget) {
+    // 1) 한/영 키 전환 실수 감지
+    if (typed.length > 0) {
+      const lastCh = typed[typed.length - 1];
+      if (isKoreanTarget && /[a-zA-Z]/.test(lastCh)) {
+        return { imeMismatch: true, code: 'AltRight', label: '한/영 전환', finger: 'TH' };
+      }
+      if (!isKoreanTarget && /[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(lastCh)) {
+        return { imeMismatch: true, code: 'AltRight', label: '한/영 전환', finger: 'TH' };
+      }
+    }
+
+    // 다 쳤을 때는 Enter 안내
+    if (typed === target) {
+      return { code: 'Enter', shift: false, label: 'Enter (완성! 다음으로)', finger: 'RP' };
+    }
+
+    // 앞에서부터 완전히 일치하는 글자 위치 찾기
+    let idx = 0;
+    while (idx < typed.length && idx < target.length && typed[idx] === target[idx]) {
+      idx++;
+    }
+
+    // 아직 아무 오타 없이 다음 새 글자를 칠 차례
+    if (idx === typed.length && idx < target.length) {
+      const ks = charToKeystrokes(target[idx]);
+      return ks[0] || { code: 'Enter', shift: false, label: 'Enter', finger: 'RP' };
+    }
+
+    // 마지막 글자가 한글 조합 진행 중인 경우 (예: target[idx]='물', typed[idx]='무')
+    if (idx === typed.length - 1 && idx < target.length) {
+      const tKeys = charToKeystrokes(target[idx]);
+      const uKeys = charToKeystrokes(typed[idx]);
+      if (uKeys.length > 0 && uKeys.length < tKeys.length) {
+        let isPrefix = true;
+        for (let k = 0; k < uKeys.length; k++) {
+          if (uKeys[k].code !== tKeys[k].code || uKeys[k].shift !== tKeys[k].shift) {
+            isPrefix = false;
+            break;
+          }
+        }
+        if (isPrefix) {
+          return tKeys[uKeys.length];
+        }
+      }
+      // 도깨비불 현상(예: target='물가', 현재 조합중 '뭅'이 아닌 다음 글자 초성이 받침으로 임시 붙은 경우 '물'+'ㄱ'='묽')
+      if (idx + 1 < target.length && uKeys.length === tKeys.length + 1) {
+        let baseMatch = true;
+        for (let k = 0; k < tKeys.length; k++) {
+          if (uKeys[k].code !== tKeys[k].code || uKeys[k].shift !== tKeys[k].shift) {
+            baseMatch = false;
+            break;
+          }
+        }
+        const nextCharKeys = charToKeystrokes(target[idx + 1]);
+        if (baseMatch && nextCharKeys.length >= 2 &&
+            uKeys[tKeys.length].code === nextCharKeys[0].code &&
+            uKeys[tKeys.length].shift === nextCharKeys[0].shift) {
+          return nextCharKeys[1];
+        }
+      }
+    }
+
+    // 오타가 난 경우 Backspace 안내
+    return { isBackspace: true, code: 'Backspace', shift: false, label: 'Backspace (오타 지우기)', finger: 'RP' };
+  }
+
+  // ==========================================================
+  // 3. 기계식 키보드(AK68 도각도각 스위치) Web Audio 사운드
+  // ==========================================================
+  let audioCtx = null;
+  function playThock(isSuccess = false) {
+    if (!state.soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+
+      if (isSuccess) {
+        // 정답 통과 시 밝은 딩동 차임
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.055);
+          gain.gain.setValueAtTime(0.09, now + i * 0.055);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.055);
+          osc.stop(now + i * 0.055 + 0.19);
+        });
+        return;
+      }
+
+      // 부드러운 도각도각(Thock) 로우패스 타건음
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(175, now);
+      osc.frequency.exponentialRampToValueAtTime(58, now + 0.045);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    } catch (_) {}
+  }
+
+  function speakEnglish(text) {
+    if (!text || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  // ==========================================================
+  // 4. 데이터 아카이브 & 로컬 진행 기록 상태 관리
+  // ==========================================================
+  const STORAGE_KEY = 'onestar_js_typing_records_v1';
+
+  const FALLBACK_ARCHIVE = {
+    trademark: 'One★_Js',
+    days: [
+      {
+        id: '20261206',
+        date: '2026년 12월 06일',
+        pdf_path: 'output/20261206_wordcards_10x10_OneStar_Js.pdf',
+        cards: [
+          { no: 1, category: '일상/경제', korean: '물가', hanja_info: '물건 물(物) · 값 가(價)', meaning: '시장에 있는 여러 물건의 값', english: 'Price', pronunciation: '프라이스', example_en: 'The price of food is going up.', example_ko: '음식 가격이 계속 오르고 있어.' }
+        ]
+      }
+    ]
+  };
+
+  const archiveData = (window.ONESTAR_TYPING_ARCHIVE && window.ONESTAR_TYPING_ARCHIVE.days && window.ONESTAR_TYPING_ARCHIVE.days.length)
+    ? window.ONESTAR_TYPING_ARCHIVE
+    : FALLBACK_ARCHIVE;
+
+  function loadRecords() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { completed: {}, bestCpm: 0, wrongCards: {} };
+    } catch (_) {
+      return { completed: {}, bestCpm: 0, wrongCards: {} };
+    }
+  }
+
+  function saveRecords() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    } catch (_) {}
+  }
+
+  const records = loadRecords();
+
+  const state = {
+    soundOn: true,
+    voiceOn: true,
+    handsOn: true,
+    fingersOn: false,
+    fullNumpad: true,
+    sidebarCollapsed: false,
+    lastAction: null,
+    selectedSource: archiveData.days[0].id, // dateId | 'ALL_RANDOM' | 'WRONG_NOTE'
+    mode: 'ko_word',                        // ko_word | en_word | ko_sent | en_sent | combo
+    items: [],
+    index: 0,
+    itemStartTime: null,
+    hadTypoOnCurrent: false,
+    sessionCpmList: [],
+    sessionAccList: []
+  };
+
+  // ==========================================================
+  // 5. 연습 문제 세트 구성 및 화면 렌더링
+  // ==========================================================
+  function getActiveCards() {
+    if (state.selectedSource === 'ALL_RANDOM') {
+      const pool = [];
+      archiveData.days.forEach(d => {
+        d.cards.forEach(c => pool.push({ ...c, dateLabel: d.date, dayId: d.id }));
+      });
+      // 피셔-예이츠 셔플 후 10개 추출
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, 10);
+    }
+    if (state.selectedSource === 'WRONG_NOTE') {
+      const wrongList = Object.values(records.wrongCards || {});
+      if (wrongList.length > 0) return wrongList.slice(0, 15);
+    }
+    const dayObj = archiveData.days.find(d => d.id === state.selectedSource) || archiveData.days[0];
+    return dayObj.cards.map(c => ({ ...c, dateLabel: dayObj.date, dayId: dayObj.id }));
+  }
+
+  function buildStageItems() {
+    const cards = getActiveCards();
+    const list = [];
+    if (state.mode === 'ko_word') {
+      cards.forEach(c => list.push({ target: c.korean, isKo: true, isSent: false, card: c }));
+    } else if (state.mode === 'en_word') {
+      cards.forEach(c => list.push({ target: c.english, isKo: false, isSent: false, card: c }));
+    } else if (state.mode === 'ko_sent') {
+      cards.forEach(c => list.push({ target: c.example_ko || c.meaning, isKo: true, isSent: true, card: c }));
+    } else if (state.mode === 'en_sent') {
+      cards.forEach(c => list.push({ target: c.example_en, isKo: false, isSent: true, card: c }));
+    } else if (state.mode === 'combo') {
+      cards.forEach(c => {
+        list.push({ target: c.korean, isKo: true, isSent: false, card: c });
+        list.push({ target: c.english, isKo: false, isSent: false, card: c });
+        list.push({ target: c.example_ko || c.meaning, isKo: true, isSent: true, card: c });
+        list.push({ target: c.example_en, isKo: false, isSent: true, card: c });
+      });
+    }
+    state.items = list;
+    state.index = 0;
+    state.sessionCpmList = [];
+    state.sessionAccList = [];
+    loadCurrentItem();
+  }
+
+  function loadCurrentItem() {
+    const item = state.items[state.index];
+    if (!item) return;
+
+    state.itemStartTime = null;
+    state.hadTypoOnCurrent = false;
+
+    const input = document.getElementById('typingInput');
+    input.value = '';
+    input.classList.toggle('sentence-mode', item.isSent);
+    input.classList.remove('has-error');
+    input.placeholder = item.isSent
+      ? '위 문장을 똑같이 따라 치고 [Enter]를 누르세요!'
+      : '위 낱말을 치고 [Enter] 또는 [Space]를 누르세요!';
+
+    document.getElementById('statStep').textContent = `${state.index + 1} / ${state.items.length}`;
+    document.getElementById('statBestCpm').textContent = `${records.bestCpm || 0} 타/분`;
+    const pct = Math.round(((state.index) / state.items.length) * 100);
+    document.getElementById('progressFill').style.width = Math.max(6, pct) + '%';
+
+    document.getElementById('curCategory').textContent = `No.${String(item.card.no).padStart(2, '0')} · ${item.card.category}`;
+    document.getElementById('curDateLabel').textContent = item.card.dateLabel || '';
+
+    // 다음 미리보기 큐
+    const qEl = document.getElementById('nextQueue');
+    const upcoming = state.items.slice(state.index + 1, state.index + 4);
+    if (upcoming.length && !item.isSent) {
+      qEl.innerHTML = '<span>다음 단어:</span>' + upcoming.map(u => `<span class="queue-chip">${escapeHtml(u.target)}</span>`).join('');
+    } else {
+      qEl.innerHTML = `<span>총 ${state.items.length}문제 중 ${state.index + 1}번째</span>`;
+    }
+
+    // 어휘 도우미 배지 렌더링
+    renderVocabHelper(item);
+
+    // 제시어 & 키보드 가이드 갱신
+    updateLiveComparison();
+    input.focus();
+
+    // 영어 모드일 때 원어민 발음 자동 들려주기
+    if (!item.isKo && state.voiceOn) {
+      speakEnglish(item.target);
+    }
+  }
+
+  function renderVocabHelper(item) {
+    const c = item.card;
+    const el = document.getElementById('vocabHelper');
+    const isPure = c.hanja_info && (c.hanja_info.includes('순우리말') || c.hanja_info.includes('외래어'));
+    const hanjaHtml = c.hanja_info
+      ? `<span class="hanja-pill ${isPure ? 'pure-ko' : ''}">${escapeHtml(c.hanja_info)}</span>`
+      : '';
+
+    let html = '';
+    if (item.isSent && !item.isKo) {
+      // 영어 예문 모드: 한글 해석 + 핵심 단어 뜻
+      html = `
+        <span class="meaning-pill">해석: ${escapeHtml(c.example_ko)}</span>
+        <span class="pair-pill">핵심어휘: ${escapeHtml(c.korean)} (${escapeHtml(c.english)} [${escapeHtml(c.pronunciation)}])</span>
+        <button class="speak-mini-btn" type="button" id="btnSpeakNow">🔊 예문 다시 듣기</button>
+      `;
+    } else if (item.isSent && item.isKo) {
+      // 한글 예문 모드: 핵심 단어 한자 + 영어 예문 미리보기
+      html = `
+        <span class="pair-pill">핵심어휘: ${escapeHtml(c.korean)} — ${escapeHtml(c.meaning)}</span>
+        ${hanjaHtml}
+        <span class="meaning-pill">영어표현: ${escapeHtml(c.example_en)}</span>
+      `;
+    } else if (!item.isKo) {
+      // 영어 낱말 모드
+      html = `
+        <span class="pair-pill">발음: [${escapeHtml(c.pronunciation)}]</span>
+        <span class="meaning-pill">${escapeHtml(c.korean)} — ${escapeHtml(c.meaning)}</span>
+        ${hanjaHtml}
+        <button class="speak-mini-btn" type="button" id="btnSpeakNow">🔊 발음 듣기</button>
+      `;
+    } else {
+      // 한글 낱말 모드
+      html = `
+        ${hanjaHtml}
+        <span class="meaning-pill">뜻: ${escapeHtml(c.meaning)}</span>
+        <span class="pair-pill">English: ${escapeHtml(c.english)} [${escapeHtml(c.pronunciation)}]</span>
+        <button class="speak-mini-btn" type="button" id="btnSpeakNow">🔊 영어발음</button>
+      `;
+    }
+    el.innerHTML = html;
+    const spBtn = document.getElementById('btnSpeakNow');
+    if (spBtn) {
+      spBtn.addEventListener('click', () => {
+        speakEnglish(item.isSent && !item.isKo ? c.example_en : c.english);
+        document.getElementById('typingInput').focus();
+      });
+    }
+  }
+
+  function updateLiveComparison() {
+    const item = state.items[state.index];
+    if (!item) return;
+    const target = item.target;
+    const typed = document.getElementById('typingInput').value;
+
+    const disp = document.getElementById('targetDisplay');
+    disp.classList.toggle('sentence-mode', item.isSent);
+
+    let html = '';
+    let errCount = 0;
+    for (let i = 0; i < target.length; i++) {
+      const tCh = target[i];
+      if (i < typed.length) {
+        if (typed[i] === tCh) {
+          html += `<span class="ch-ok">${escapeHtml(tCh)}</span>`;
+        } else {
+          // 마지막 조합 중인 글자가 정상 자소 접두어인지 확인
+          let composingOk = false;
+          if (i === typed.length - 1) {
+            const tK = charToKeystrokes(tCh);
+            const uK = charToKeystrokes(typed[i]);
+            if (uK.length > 0 && uK.length <= tK.length) {
+              composingOk = uK.every((k, idx) => k.code === tK[idx].code && k.shift === tK[idx].shift);
+            }
+          }
+          if (composingOk) {
+            html += `<span class="ch-cur">${escapeHtml(tCh)}</span>`;
+          } else {
+            errCount++;
+            html += `<span class="ch-err">${escapeHtml(tCh)}</span>`;
+          }
+        }
+      } else if (i === typed.length) {
+        html += `<span class="ch-cur">${escapeHtml(tCh)}</span>`;
+      } else {
+        html += `<span class="ch-wait">${escapeHtml(tCh)}</span>`;
+      }
+    }
+    disp.innerHTML = html;
+
+    if (errCount > 0) {
+      state.hadTypoOnCurrent = true;
+    }
+    document.getElementById('typingInput').classList.toggle('has-error', errCount > 0);
+
+    // 실시간 타수 및 정확도 계산
+    if (state.itemStartTime && typed.length > 0) {
+      const elapsedMin = Math.max((performance.now() - state.itemStartTime) / 60000, 0.008);
+      const strokes = countTotalStrokes(typed);
+      const liveCpm = Math.min(999, Math.round(strokes / elapsedMin));
+      document.getElementById('statCpm').textContent = `${liveCpm} 타/분`;
+    }
+    const totalCompared = Math.max(1, typed.length);
+    const liveAcc = Math.max(0, Math.round(((totalCompared - errCount) / totalCompared) * 100));
+    document.getElementById('statAcc').textContent = `${liveAcc}%`;
+
+    // 다음 누를 키 하이라이트 표시
+    const action = computeNextKeyAction(target, typed, item.isKo);
+    highlightNextKeys(action);
+  }
+
+  // ==========================================================
+  // 한컴타자 스타일 반투명 양손 & 움직이는 손가락 SVG 오버레이 + 풀와이드 스케일러
+  // ==========================================================
+  function fitKeyboardToContainer() {
+    const sec = document.getElementById('keyboardSection');
+    const frame = document.getElementById('ak68Frame');
+    if (!sec || !frame) return;
+    const availW = sec.clientWidth - 28;
+    const gapPx = availW > 1300 ? 5 : 4;
+    const totalUnits = state.fullNumpad ? 22 : 18;
+    const totalGaps = state.fullNumpad ? 19 : 16;
+    const fixedOverhead = state.fullNumpad ? 86 : 66;
+    const uPx = Math.max(36, Math.min(82, (availW - fixedOverhead - totalGaps * gapPx) / totalUnits));
+    frame.style.setProperty('--u-px', uPx.toFixed(2) + 'px');
+    frame.style.setProperty('--gap-px', gapPx + 'px');
+    requestAnimationFrame(() => renderHandOverlay(state.lastAction));
+  }
+
+  function buildSingleHandSvg(fingers4, thumb, isLeft, frameH, uPx) {
+    const s = isLeft ? 1 : -1;
+    const rBaseList = [uPx * 0.25, uPx * 0.27, uPx * 0.28, uPx * 0.28];
+    const rTipList  = [uPx * 0.21, uPx * 0.23, uPx * 0.24, uPx * 0.24];
+
+    const geom = fingers4.map((f, idx) => {
+      const dx = f.tx - f.bx;
+      const dy = f.ty - f.by;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len;
+      const uy = dy / len;
+      const ox = s * uy;
+      const oy = -s * ux;
+      const ix = -ox;
+      const iy = -oy;
+      const rb = rBaseList[idx];
+      const rt = rTipList[idx];
+      return {
+        ...f, ux, uy, ox, oy, ix, iy, rb, rt,
+        bo: { x: f.bx + ox * rb, y: f.by + oy * rb },
+        to: { x: f.tx + ox * rt, y: f.ty + oy * rt },
+        ti: { x: f.tx + ix * rt, y: f.ty + iy * rt },
+        bi: { x: f.bx + ix * rb, y: f.by + iy * rb }
+      };
+    });
+
+    // 엄지 기하 계산 (자연스러운 대각선 각도)
+    const tdx = thumb.tx - thumb.bx;
+    const tdy = thumb.ty - thumb.by;
+    const tlen = Math.hypot(tdx, tdy) || 1;
+    const tux = tdx / tlen;
+    const tuy = tdy / tlen;
+    const tox = s * tuy;
+    const toy = -s * tux;
+    const tix = -tox;
+    const tiy = -toy;
+    const trb = uPx * 0.28;
+    const trt = uPx * 0.23;
+    const tBo = { x: thumb.bx + tox * trb, y: thumb.by + toy * trb };
+    const tTo = { x: thumb.tx + tox * trt, y: thumb.ty + toy * trt };
+    const tTi = { x: thumb.tx + tix * trt, y: thumb.ty + tiy * trt };
+    const tBi = { x: thumb.bx + tix * trb, y: thumb.by + tiy * trb };
+
+    const wristY = frameH + 16;
+    const outerWristX = geom[0].bx + s * uPx * 0.22;
+    const innerWristX = thumb.bx - s * uPx * 0.45;
+
+    let d = `M ${outerWristX.toFixed(1)} ${wristY.toFixed(1)} `;
+    d += `C ${(geom[0].bo.x - s * uPx * 0.18).toFixed(1)} ${(wristY - uPx * 0.65).toFixed(1)}, ${(geom[0].bo.x - s * uPx * 0.05).toFixed(1)} ${(geom[0].bo.y + uPx * 0.50).toFixed(1)}, ${geom[0].bo.x.toFixed(1)} ${geom[0].bo.y.toFixed(1)} `;
+
+    for (let k = 0; k < 4; k++) {
+      const g = geom[k];
+      d += `L ${g.to.x.toFixed(1)} ${g.to.y.toFixed(1)} `;
+      const c1x = g.to.x + g.ux * g.rt * 1.35;
+      const c1y = g.to.y + g.uy * g.rt * 1.35;
+      const c2x = g.ti.x + g.ux * g.rt * 1.35;
+      const c2y = g.ti.y + g.uy * g.rt * 1.35;
+      d += `C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${g.ti.x.toFixed(1)} ${g.ti.y.toFixed(1)} `;
+      d += `L ${g.bi.x.toFixed(1)} ${g.bi.y.toFixed(1)} `;
+      if (k < 3) {
+        const nxt = geom[k + 1];
+        const vx = (g.bi.x + nxt.bo.x) / 2;
+        const vy = Math.max(g.bi.y, nxt.bo.y) + uPx * 0.16;
+        d += `Q ${vx.toFixed(1)} ${vy.toFixed(1)}, ${nxt.bo.x.toFixed(1)} ${nxt.bo.y.toFixed(1)} `;
+      }
+    }
+
+    // 검지에서 엄지로 이어지는 부드러운 손아귀 곡선
+    const g3 = geom[3];
+    const webX = (g3.bi.x + tBo.x) * 0.5 - s * uPx * 0.12;
+    const webY = Math.max(g3.bi.y, tBo.y) + uPx * 0.08;
+    d += `Q ${webX.toFixed(1)} ${webY.toFixed(1)}, ${tBo.x.toFixed(1)} ${tBo.y.toFixed(1)} `;
+    d += `L ${tTo.x.toFixed(1)} ${tTo.y.toFixed(1)} `;
+    const tc1x = tTo.x + tux * trt * 1.32;
+    const tc1y = tTo.y + tuy * trt * 1.32;
+    const tc2x = tTi.x + tux * trt * 1.32;
+    const tc2y = tTi.y + tuy * trt * 1.32;
+    d += `C ${tc1x.toFixed(1)} ${tc1y.toFixed(1)}, ${tc2x.toFixed(1)} ${tc2y.toFixed(1)}, ${tTi.x.toFixed(1)} ${tTi.y.toFixed(1)} `;
+    d += `L ${tBi.x.toFixed(1)} ${tBi.y.toFixed(1)} `;
+    d += `Q ${(innerWristX + s * uPx * 0.25).toFixed(1)} ${(wristY - uPx * 0.12).toFixed(1)}, ${innerWristX.toFixed(1)} ${wristY.toFixed(1)}`;
+
+    // 손톱 아치 디테일
+    let nails = '';
+    geom.forEach(g => {
+      const nr = g.rt * 0.58;
+      const ncx = g.tx + g.ux * g.rt * 0.22;
+      const ncy = g.ty + g.uy * g.rt * 0.22;
+      const n1x = ncx + g.ox * nr;
+      const n1y = ncy + g.oy * nr;
+      const n2x = ncx + g.ix * nr;
+      const n2y = ncy + g.iy * nr;
+      const npx = ncx + g.ux * nr * 0.95;
+      const npy = ncy + g.uy * nr * 0.95;
+      nails += `<path d="M ${n1x.toFixed(1)} ${n1y.toFixed(1)} Q ${npx.toFixed(1)} ${npy.toFixed(1)}, ${n2x.toFixed(1)} ${n2y.toFixed(1)}" fill="none" stroke="rgba(217, 138, 30, 0.55)" stroke-width="1.6" stroke-linecap="round"/>`;
+    });
+
+    return `
+      <path d="${d}" fill="rgba(253, 224, 110, 0.14)" stroke="rgba(220, 138, 24, 0.86)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      ${nails}
+    `;
+  }
+
+  function renderHandOverlay(action) {
+    const svg = document.getElementById('handOverlaySvg');
+    const frame = document.getElementById('ak68Frame');
+    if (!svg || !frame) return;
+    svg.classList.toggle('hidden', !state.handsOn);
+    if (!state.handsOn) return;
+
+    const fRect = frame.getBoundingClientRect();
+    if (!fRect.width || !fRect.height) return;
+    const uPx = parseFloat(getComputedStyle(frame).getPropertyValue('--u-px')) || 52;
+
+    svg.setAttribute('viewBox', `0 0 ${fRect.width} ${fRect.height}`);
+
+    const keyPos = code => {
+      const el = frame.querySelector(`.ak-key[data-code="${code}"]`);
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return {
+        x: r.left - fRect.left + r.width / 2,
+        y: r.top - fRect.top + r.height / 2,
+        w: r.width,
+        h: r.height
+      };
+    };
+
+    const kA = keyPos('KeyA'), kS = keyPos('KeyS'), kD = keyPos('KeyD'), kF = keyPos('KeyF');
+    const kJ = keyPos('KeyJ'), kK = keyPos('KeyK'), kL = keyPos('KeyL'), kSemi = keyPos('Semicolon');
+    const kSpace = keyPos('Space');
+    if (!kA || !kF || !kJ || !kSemi || !kSpace) return;
+
+    const valleyY = kA.y + uPx * 1.38;
+    const restOffset = uPx * 0.14;
+
+    const leftDefs = [
+      { id: 'LP', home: kA },
+      { id: 'LR', home: kS },
+      { id: 'LM', home: kD },
+      { id: 'LI', home: kF }
+    ];
+    const rightDefs = [
+      { id: 'RP', home: kSemi },
+      { id: 'RR', home: kL },
+      { id: 'RM', home: kK },
+      { id: 'RI', home: kJ }
+    ];
+
+    // 활성 타겟 키 & 보조 Shift 키 매핑
+    const activeMap = {}; // fingerId -> { x, y, color }
+    if (action) {
+      const targetPos = keyPos(action.code);
+      if (targetPos) {
+        let fId = action.finger || 'RI';
+        if (fId === 'TH') {
+          fId = action.code === 'AltLeft' ? 'LT' : 'RT';
+        }
+        activeMap[fId] = {
+          x: action.code === 'Space' ? kSpace.x + uPx * 0.85 : targetPos.x,
+          y: targetPos.y,
+          isWarn: !!(action.imeMismatch || action.isBackspace),
+          isPrimary: true
+        };
+      }
+      if (action.shift && !action.imeMismatch) {
+        const shCode = getShiftSide(action.finger);
+        const shPos = keyPos(shCode);
+        const shFinger = shCode === 'ShiftLeft' ? 'LP' : 'RP';
+        if (shPos && !activeMap[shFinger]) {
+          activeMap[shFinger] = {
+            x: shPos.x,
+            y: shPos.y,
+            isShift: true
+          };
+        }
+      }
+    }
+
+    const naturalRestY = [uPx * 0.26, uPx * 0.09, uPx * 0.01, uPx * 0.11];
+    const leftPalmX = (kS.x + kD.x) / 2 + uPx * 0.16;
+    const rightPalmX = (kK.x + kL.x) / 2 - uPx * 0.16;
+
+    const buildFingers = (defs, palmX) => defs.map((d, idx) => {
+      const act = activeMap[d.id];
+      const tx = act ? act.x : d.home.x;
+      const ty = act ? act.y : d.home.y + naturalRestY[idx];
+      const homeBaseX = d.home.x + (palmX - d.home.x) * 0.18;
+      const bx = homeBaseX + (tx - d.home.x) * 0.34;
+      const by = Math.max(valleyY + (idx === 0 ? uPx * 0.16 : 0), ty + uPx * 0.86);
+      return { id: d.id, tx, ty, bx, by };
+    });
+
+    const leftFingers = buildFingers(leftDefs, leftPalmX);
+    const rightFingers = buildFingers(rightDefs, rightPalmX);
+
+    const ltAct = activeMap['LT'];
+    const leftThumb = {
+      tx: ltAct ? ltAct.x : kSpace.x - uPx * 0.85,
+      ty: ltAct ? ltAct.y : kSpace.y + uPx * 0.06,
+      bx: kF.x + uPx * 0.10,
+      by: kSpace.y + uPx * 0.72
+    };
+
+    const rtAct = activeMap['RT'];
+    const rightThumb = {
+      tx: rtAct ? rtAct.x : kSpace.x + uPx * 0.85,
+      ty: rtAct ? rtAct.y : kSpace.y + uPx * 0.06,
+      bx: kJ.x - uPx * 0.10,
+      by: kSpace.y + uPx * 0.72
+    };
+
+    // 한컴타자 시그니처 주황색 손끝 터치 포인트 원 (●)
+    let dotsSvg = '';
+    Object.values(activeMap).forEach(pt => {
+      const dotR = (uPx * 0.21).toFixed(1);
+      const haloR = (uPx * 0.33).toFixed(1);
+      const fillCol = pt.isShift ? '#10B981' : (pt.isWarn ? '#EA580C' : '#FF6B00');
+      const haloCol = pt.isShift ? 'rgba(16, 185, 129, 0.30)' : 'rgba(255, 115, 0, 0.32)';
+      dotsSvg += `
+        <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${haloR}" fill="${haloCol}"/>
+        <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${dotR}" fill="${fillCol}" stroke="#FFFFFF" stroke-width="2"/>
+      `;
+    });
+
+    svg.innerHTML =
+      buildSingleHandSvg(leftFingers, leftThumb, true, fRect.height, uPx) +
+      buildSingleHandSvg(rightFingers, rightThumb, false, fRect.height, uPx) +
+      dotsSvg;
+  }
+
+  function highlightNextKeys(action) {
+    state.lastAction = action;
+    document.querySelectorAll('.ak-key.hl-next, .ak-key.hl-shift, .ak-key.hl-warn').forEach(el => {
+      el.classList.remove('hl-next', 'hl-shift', 'hl-warn');
+    });
+
+    const imeWarn = document.getElementById('imeWarning');
+    const chip = document.getElementById('nextKeyChip');
+    const fTxt = document.getElementById('nextFingerText');
+
+    if (!action) {
+      renderHandOverlay(null);
+      return;
+    }
+
+    if (action.imeMismatch) {
+      imeWarn.style.display = 'inline-block';
+      const altEl = document.querySelector('.ak-key[data-code="AltRight"]');
+      if (altEl) altEl.classList.add('hl-warn');
+      chip.textContent = '한/영';
+      fTxt.textContent = '오타를 지우고 오른쪽 [한/영] 키를 눌러주세요!';
+      renderHandOverlay(action);
+      return;
+    }
+
+    imeWarn.style.display = 'none';
+    const keyEl = document.querySelector(`.ak-key[data-code="${action.code}"]`);
+    if (keyEl) {
+      keyEl.classList.add(action.isBackspace ? 'hl-warn' : 'hl-next');
+    }
+    if (action.shift) {
+      const shiftCode = getShiftSide(action.finger);
+      const shEl = document.querySelector(`.ak-key[data-code="${shiftCode}"]`);
+      if (shEl) shEl.classList.add('hl-shift');
+    }
+
+    chip.textContent = action.label;
+    const fingerKor = FINGER_NAMES[action.finger] || '손가락';
+    fTxt.textContent = action.shift
+      ? `반대손 새끼손가락으로 [Shift]를 누른 채 ${fingerKor}으로 톡!`
+      : `${fingerKor}으로 가볍게 눌러주세요!`;
+
+    renderHandOverlay(action);
+  }
+
+  function completeCurrentItem() {
+    const item = state.items[state.index];
+    if (!item) return;
+    const typed = document.getElementById('typingInput').value.trim();
+    const target = item.target.trim();
+
+    if (typed.length === 0) return;
+
+    // 짧은 낱말 모드에서는 정확히 일치할 때만 통과 (틀렸으면 흔들림 피드백)
+    if (!item.isSent && typed !== target) {
+      state.hadTypoOnCurrent = true;
+      document.getElementById('typingInput').classList.add('has-error');
+      recordWrongCard(item.card);
+      updateLiveComparison();
+      return;
+    }
+
+    // 문장 모드에서도 최소 글자수의 70% 이상 입력해야 제출
+    if (item.isSent && typed.length < Math.ceil(target.length * 0.7)) {
+      return;
+    }
+
+    const elapsedMin = state.itemStartTime
+      ? Math.max((performance.now() - state.itemStartTime) / 60000, 0.01)
+      : 0.03;
+    const strokes = countTotalStrokes(typed);
+    const cpm = Math.min(999, Math.round(strokes / elapsedMin));
+
+    let correctChars = 0;
+    for (let i = 0; i < target.length; i++) {
+      if (typed[i] === target[i]) correctChars++;
+    }
+    const acc = Math.round((correctChars / target.length) * 100);
+
+    if (acc < 100 || state.hadTypoOnCurrent) {
+      recordWrongCard(item.card);
+    } else {
+      // 오타 없이 완벽 통과 시 오타노트에서 제거
+      const key = `${item.card.dayId || 'day'}_${item.card.korean}`;
+      if (records.wrongCards && records.wrongCards[key]) {
+        delete records.wrongCards[key];
+      }
+    }
+
+    state.sessionCpmList.push(cpm);
+    state.sessionAccList.push(acc);
+
+    if (cpm > (records.bestCpm || 0) && acc >= 85) {
+      records.bestCpm = cpm;
+    }
+    saveRecords();
+    renderSidebar();
+    playThock(true);
+
+    if (state.index + 1 < state.items.length) {
+      state.index++;
+      loadCurrentItem();
+    } else {
+      finishStage();
+    }
+  }
+
+  function recordWrongCard(card) {
+    if (!records.wrongCards) records.wrongCards = {};
+    const key = `${card.dayId || 'day'}_${card.korean}`;
+    records.wrongCards[key] = card;
+    saveRecords();
+    updateWrongBadge();
+  }
+
+  function finishStage() {
+    document.getElementById('progressFill').style.width = '100%';
+    const avgCpm = Math.round(
+      state.sessionCpmList.reduce((a, b) => a + b, 0) / Math.max(1, state.sessionCpmList.length)
+    );
+    const avgAcc = Math.round(
+      state.sessionAccList.reduce((a, b) => a + b, 0) / Math.max(1, state.sessionAccList.length)
+    );
+
+    if (state.selectedSource !== 'ALL_RANDOM' && state.selectedSource !== 'WRONG_NOTE') {
+      if (!records.completed[state.selectedSource]) {
+        records.completed[state.selectedSource] = {};
+      }
+      records.completed[state.selectedSource][state.mode] = true;
+      saveRecords();
+    }
+
+    renderSidebar();
+    document.getElementById('resAvgCpm').textContent = `${avgCpm} 타/분`;
+    document.getElementById('resAvgAcc').textContent = `${avgAcc}%`;
+    document.getElementById('resultModal').classList.add('open');
+  }
+
+  // ==========================================================
+  // 6. 좌측 날짜별 누계 아카이브 보드 렌더링
+  // ==========================================================
+  function updateWrongBadge() {
+    const cnt = Object.keys(records.wrongCards || {}).length;
+    document.getElementById('badgeWrongCount').textContent = `${cnt}개`;
+  }
+
+  function renderSidebar() {
+    const totalDays = archiveData.days.length;
+    const totalWords = archiveData.days.reduce((s, d) => s + d.cards.length, 0);
+    let totalStars = 0;
+    Object.values(records.completed || {}).forEach(mObj => {
+      totalStars += Object.keys(mObj).length;
+    });
+
+    document.getElementById('sumDays').textContent = `${totalDays}일`;
+    document.getElementById('sumWords').textContent = `${totalWords}개`;
+    document.getElementById('sumStars').textContent = `${totalStars}★`;
+    document.getElementById('badgeAllCount').textContent = `총 ${totalWords}단어`;
+    updateWrongBadge();
+
+    document.getElementById('btnAllRandom').classList.toggle('selected', state.selectedSource === 'ALL_RANDOM');
+    document.getElementById('btnWrongNote').classList.toggle('selected', state.selectedSource === 'WRONG_NOTE');
+
+    const listEl = document.getElementById('dateList');
+    listEl.innerHTML = '';
+
+    archiveData.days.forEach((d, idx) => {
+      const div = document.createElement('div');
+      div.className = 'date-item' + (state.selectedSource === d.id ? ' selected' : '');
+      const previewWords = d.cards.slice(0, 5).map(c => c.korean).join(' · ');
+      const doneMap = (records.completed && records.completed[d.id]) || {};
+      const modes = ['ko_word', 'en_word', 'ko_sent', 'en_sent'];
+      const starsHtml = modes
+        .map(m => `<span class="${doneMap[m] ? 'done' : ''}">★</span>`)
+        .join('');
+      const doneCount = modes.filter(m => doneMap[m]).length;
+
+      div.innerHTML = `
+        <div class="date-item-top">
+          <span>${escapeHtml(d.date)}</span>
+          ${idx === 0 ? '<span class="new-tag">TODAY</span>' : ''}
+        </div>
+        <div class="date-item-words">${escapeHtml(previewWords)} 등 ${d.cards.length}단어</div>
+        <div class="date-item-stars">
+          <div class="stars-row" title="한글낱말·영어낱말·한글예문·영어예문 완료 스탬프">${starsHtml}</div>
+          <span>${doneCount}/4 단계 완료</span>
+        </div>
+      `;
+      div.addEventListener('click', () => {
+        state.selectedSource = d.id;
+        updatePdfLink(d);
+        renderSidebar();
+        buildStageItems();
+      });
+      listEl.appendChild(div);
+    });
+
+    const curDay = archiveData.days.find(d => d.id === state.selectedSource) || archiveData.days[0];
+    if (curDay) updatePdfLink(curDay);
+  }
+
+  function updatePdfLink(dayObj) {
+    const link = document.getElementById('linkPdf');
+    if (dayObj && dayObj.pdf_path) {
+      link.href = './' + dayObj.pdf_path;
+      link.style.display = 'inline-flex';
+    } else {
+      link.style.display = 'none';
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // ==========================================================
+  // 7. 키보드 이벤트 & 버튼 바인딩
+  // ==========================================================
+  function bindEvents() {
+    const input = document.getElementById('typingInput');
+
+    input.addEventListener('input', () => {
+      if (!state.itemStartTime && input.value.length > 0) {
+        state.itemStartTime = performance.now();
+      }
+      const item = state.items[state.index];
+      // 낱말 모드(띄어쓰기 없는 단어)에서는 스페이스바만 눌러도 다음 문제로 경쾌하게 이동!
+      if (item && !item.isSent && !item.target.includes(' ') && input.value.endsWith(' ')) {
+        const trimmed = input.value.trim();
+        if (trimmed === item.target) {
+          input.value = trimmed;
+          completeCurrentItem();
+          return;
+        }
+      }
+      updateLiveComparison();
+    });
+
+    input.addEventListener('compositionupdate', () => {
+      setTimeout(updateLiveComparison, 0);
+    });
+
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        completeCurrentItem();
+      }
+    });
+
+    // 물리 키보드 눌림 시각화 + 도각도각 타건음
+    window.addEventListener('keydown', e => {
+      if (e.getModifierState && document.getElementById('ledCaps')) {
+        document.getElementById('ledCaps').classList.toggle('on', e.getModifierState('CapsLock'));
+      }
+      const kEl = document.querySelector(`.ak-key[data-code="${e.code}"]`);
+      if (kEl && !kEl.classList.contains('pressed')) {
+        kEl.classList.add('pressed');
+      }
+      if (!e.repeat && e.key !== 'Enter') {
+        playThock(false);
+      }
+    });
+
+    window.addEventListener('keyup', e => {
+      const kEl = document.querySelector(`.ak-key[data-code="${e.code}"]`);
+      if (kEl) kEl.classList.remove('pressed');
+    });
+
+    // 모드 탭 전환
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.mode = btn.dataset.mode;
+        buildStageItems();
+      });
+    });
+
+    // 전체 누적 랜덤 복습 & 오타 노트
+    document.getElementById('btnAllRandom').addEventListener('click', () => {
+      state.selectedSource = 'ALL_RANDOM';
+      renderSidebar();
+      buildStageItems();
+    });
+
+    document.getElementById('btnWrongNote').addEventListener('click', () => {
+      if (Object.keys(records.wrongCards || {}).length === 0) {
+        alert('아직 틀린 단어가 없어요! 정말 대단해요 👍');
+        return;
+      }
+      state.selectedSource = 'WRONG_NOTE';
+      renderSidebar();
+      buildStageItems();
+    });
+
+    // 상단 툴바 토글들 + AK68 롤러 휠 클릭 연동
+    const toggleSound = () => {
+      state.soundOn = !state.soundOn;
+      const b = document.getElementById('btnSound');
+      b.textContent = state.soundOn ? '🔊 타건음 ON' : '🔇 타건음 OFF';
+      b.classList.toggle('active', state.soundOn);
+    };
+    document.getElementById('btnSound').addEventListener('click', toggleSound);
+    document.getElementById('rollerVol').addEventListener('click', toggleSound);
+
+    document.getElementById('btnVoice').addEventListener('click', () => {
+      state.voiceOn = !state.voiceOn;
+      const b = document.getElementById('btnVoice');
+      b.textContent = state.voiceOn ? '🗣️ 영어발음 ON' : '🗣️ 영어발음 OFF';
+      b.classList.toggle('active', state.voiceOn);
+    });
+
+    const toggleFingers = () => {
+      state.fingersOn = !state.fingersOn;
+      document.getElementById('ak68Frame').classList.toggle('show-fingers', state.fingersOn);
+      document.getElementById('fingerLegend').style.opacity = state.fingersOn ? '1' : '0.35';
+      const b = document.getElementById('btnFingers');
+      b.textContent = state.fingersOn ? '🖐️ 손가락 색상 ON' : '🖐️ 손가락 색상 OFF';
+      b.classList.toggle('active', state.fingersOn);
+    };
+    document.getElementById('btnFingers').addEventListener('click', toggleFingers);
+    document.getElementById('rollerBright').addEventListener('click', toggleFingers);
+
+    // 사이드바 접기/펼치기 & 손모양 토글
+    document.getElementById('btnSidebar').addEventListener('click', () => {
+      state.sidebarCollapsed = !state.sidebarCollapsed;
+      document.getElementById('appShell').classList.toggle('sidebar-collapsed', state.sidebarCollapsed);
+      const b = document.getElementById('btnSidebar');
+      b.textContent = state.sidebarCollapsed ? '▶ 날짜목록 열기' : '◀ 날짜목록 접기';
+      b.classList.toggle('active', state.sidebarCollapsed);
+      fitKeyboardToContainer();
+    });
+
+    document.getElementById('btnHands').addEventListener('click', () => {
+      state.handsOn = !state.handsOn;
+      const b = document.getElementById('btnHands');
+      b.textContent = state.handsOn ? '🤚 손모양 ON' : '🤚 손모양 OFF';
+      b.classList.toggle('active', state.handsOn);
+      renderHandOverlay(state.lastAction);
+    });
+
+    document.getElementById('btnNumpad').addEventListener('click', () => {
+      state.fullNumpad = !state.fullNumpad;
+      document.getElementById('ak68Frame').classList.toggle('compact-numpad', !state.fullNumpad);
+      const b = document.getElementById('btnNumpad');
+      b.textContent = state.fullNumpad ? '⌨️ AK68 전체보기' : '⌨️ 텐키리스 크게보기';
+      b.classList.toggle('active', state.fullNumpad);
+      fitKeyboardToContainer();
+    });
+
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => fitKeyboardToContainer());
+      ro.observe(document.getElementById('keyboardSection'));
+    }
+    window.addEventListener('resize', fitKeyboardToContainer);
+
+    // 모달 액션
+    document.getElementById('btnReplayMode').addEventListener('click', () => {
+      document.getElementById('resultModal').classList.remove('open');
+      buildStageItems();
+    });
+
+    document.getElementById('btnNextMode').addEventListener('click', () => {
+      document.getElementById('resultModal').classList.remove('open');
+      const order = ['ko_word', 'en_word', 'ko_sent', 'en_sent', 'combo'];
+      const nextMode = order[(order.indexOf(state.mode) + 1) % order.length];
+      state.mode = nextMode;
+      document.querySelectorAll('.mode-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === nextMode);
+      });
+      buildStageItems();
+    });
+
+    // 수동 JSON 파일 추가 로더
+    document.getElementById('jsonFileInput').addEventListener('change', e => {
+      const files = Array.from(e.target.files || []);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const raw = JSON.parse(ev.target.result);
+            if (!raw.cards || !raw.cards.length) return;
+            const dateId = (file.name.match(/^(\d{8})/) || [null, Date.now().toString().slice(0, 8)])[1];
+            if (!archiveData.days.some(d => d.id === dateId)) {
+              archiveData.days.unshift({
+                id: dateId,
+                date: raw.date || dateId,
+                cards: raw.cards
+              });
+            }
+            state.selectedSource = dateId;
+            renderSidebar();
+            buildStageItems();
+          } catch (_) {
+            alert('올바른 단어 JSON 파일이 아닙니다.');
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+    });
+  }
+
+  // 웹(GitHub Pages / 아이맥 Safari 등)에서 열었을 때 캐시 없이 최신 06시 데이터 자동 갱신
+  async function refreshLatestFromWeb() {
+    if (!/^https?:$/i.test(window.location.protocol)) return;
+    try {
+      const res = await fetch('./output/typing_archive.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const fresh = await res.json();
+      if (fresh && Array.isArray(fresh.days) && fresh.days.length) {
+        archiveData.days = fresh.days;
+        state.selectedSource = archiveData.days[0].id;
+        renderSidebar();
+        buildStageItems();
+      }
+    } catch (_) {}
+  }
+
+  // 초기화 실행
+  renderKeyboard();
+  bindEvents();
+  renderSidebar();
+  fitKeyboardToContainer();
+  buildStageItems();
+  refreshLatestFromWeb();
+  setTimeout(fitKeyboardToContainer, 80);
+})();
+</script>
+</body>
+</html>

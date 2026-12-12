@@ -1,0 +1,61 @@
+name: OneStar_Js Daily 06AM Kids Content & Typing Update
+
+on:
+  schedule:
+    # 한국 시간(KST, UTC+9) 기준 매주 월~토요일 아침 06:00 (UTC 일~금 21:00)
+    - cron: '0 21 * * 0-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  TZ: Asia/Seoul
+
+jobs:
+  build-daily-content:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 불러오기
+        uses: actions/checkout@v4
+
+      - name: 한글·한자 트루타입 폰트 설치 (PDF 렌더링용)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-unfonts-core fonts-wqy-zenhei
+
+      - name: Python 3.12 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: 필수 Python 라이브러리 설치
+        run: pip install google-genai reportlab pydantic
+
+      - name: 오늘의 10분 대본·낱말카드 PDF·타자연습 누적 데이터 자동 생성
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          TODAY=$(date +%Y%m%d)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "output/${TODAY}_content.json" ]; then
+            echo "오늘자(${TODAY}) 콘텐츠가 이미 존재하므로 타자 데이터 동기화만 수행합니다."
+            python sync_typing_data.py
+          else
+            python morning_kids_pipeline.py
+            python sync_typing_data.py
+          fi
+
+      - name: GitHub Pages 웹사이트 자동 업데이트 반영
+        run: |
+          git config user.name "OneStar-Js Bot"
+          git config user.email "bot@onestar-js.local"
+          git add output/ word_bank.json fonts/
+          if git diff --staged --quiet; then
+            echo "변경된 파일이 없습니다."
+          else
+            TODAY_FMT=$(date +"%Y-%m-%d")
+            git commit -m "✨ One★_Js ${TODAY_FMT} 아침 10분 어휘·영어 타자연습 자동 업데이트"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi
