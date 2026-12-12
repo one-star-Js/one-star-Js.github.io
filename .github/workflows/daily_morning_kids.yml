@@ -5,6 +5,11 @@ on:
     # 한국 시간(KST, UTC+9) 기준 매주 월~토요일 아침 06:00 (UTC 일~금 21:00)
     - cron: '0 21 * * 0-5'
   workflow_dispatch:
+    inputs:
+      force_regenerate:
+        description: '오늘자 콘텐츠가 이미 있어도 새로 다시 만들기 (true/false)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -38,8 +43,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           TODAY=$(date +%Y%m%d)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "output/${TODAY}_content.json" ]; then
-            echo "오늘자(${TODAY}) 콘텐츠가 이미 존재하므로 타자 데이터 동기화만 수행합니다."
+          if [ "${{ inputs.force_regenerate }}" != "true" ] && [ -f "output/${TODAY}_content.json" ]; then
+            echo "오늘자(${TODAY}) 콘텐츠가 이미 존재하므로 타자 데이터 동기화 및 폰트 환경 점검만 수행합니다."
+            python -c "from morning_kids_pipeline import setup_cute_font; print('Cloud fonts verified:', setup_cute_font()[:4])"
             python sync_typing_data.py
           else
             python morning_kids_pipeline.py
