@@ -1,7 +1,7 @@
 // One★_Js 아침 10분 타자연습 자동 생성 누적 데이터 (수동 편집 불필요)
 window.ONESTAR_TYPING_ARCHIVE = {
   "trademark": "One★_Js",
-  "updated_at": "2026-12-12 14:52:12",
+  "updated_at": "2026-12-12 16:50:27",
   "total_days": 5,
   "total_words": 50,
   "days": [
