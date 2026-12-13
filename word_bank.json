@@ -49,7 +49,17 @@
     "식사",
     "관리",
     "비밀",
-    "경고"
+    "경고",
+    "보온",
+    "외투",
+    "지출",
+    "절약",
+    "고민",
+    "보호",
+    "원칙",
+    "후퇴",
+    "발상",
+    "성공"
   ],
   "english": [
     "symptom",
@@ -101,6 +111,16 @@
     "meal",
     "management",
     "secret",
-    "warning"
+    "warning",
+    "warmth",
+    "coat",
+    "expense",
+    "saving",
+    "worry",
+    "protection",
+    "principle",
+    "retreat",
+    "idea",
+    "success"
   ]
 }

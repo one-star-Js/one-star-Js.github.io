@@ -2,8 +2,8 @@ name: OneStar_Js Daily 06AM Kids Content & Typing Update
 
 on:
   schedule:
-    # 한국 시간(KST, UTC+9) 기준 매주 월~토요일 아침 06:00 (UTC 일~금 21:00)
-    - cron: '0 21 * * 0-5'
+    # 한국 시간(KST, UTC+9) 기준 매주 월~토요일 05:45 시작 -> 06:00 정각 전 개통 완료 (UTC 일~금 20:45)
+    - cron: '45 20 * * 0-5'
   workflow_dispatch:
     inputs:
       force_regenerate:

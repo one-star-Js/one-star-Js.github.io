@@ -1,10 +1,128 @@
 // One★_Js 아침 10분 타자연습 자동 생성 누적 데이터 (수동 편집 불필요)
 window.ONESTAR_TYPING_ARCHIVE = {
   "trademark": "One★_Js",
-  "updated_at": "2026-12-12 16:50:27",
-  "total_days": 5,
-  "total_words": 50,
+  "updated_at": "2026-12-14 06:11:30",
+  "total_days": 6,
+  "total_words": 60,
   "days": [
+    {
+      "id": "20261214",
+      "date": "2026년 12월 14일",
+      "pdf_path": "output/20261214_wordcards_10x10.pdf",
+      "script_path": "output/20261214_youtube_script.txt",
+      "cards": [
+        {
+          "no": 1,
+          "category": "일상/트렌드",
+          "korean": "보온",
+          "hanja_info": "보전할 보(保) · 따뜻할 온(溫)",
+          "meaning": "따뜻한 온도를 그대로 지킴",
+          "english": "Warmth",
+          "pronunciation": "웜스",
+          "example_en": "This jacket keeps my body warmth.",
+          "example_ko": "이 옷은 내 몸의 온기를 지켜줘요."
+        },
+        {
+          "no": 2,
+          "category": "일상/패션",
+          "korean": "외투",
+          "hanja_info": "바깥 외(外) · 덮을 투(套)",
+          "meaning": "바깥에 나갈 때 덧입는 겉옷",
+          "english": "Coat",
+          "pronunciation": "코트",
+          "example_en": "Put on your heavy coat.",
+          "example_ko": "두꺼운 겉옷을 입으렴."
+        },
+        {
+          "no": 3,
+          "category": "일상/경제",
+          "korean": "지출",
+          "hanja_info": "줄 지(支) · 날 출(出)",
+          "meaning": "필요한 곳에 돈을 씀",
+          "english": "Expense",
+          "pronunciation": "익스펜스",
+          "example_en": "We should track our daily expense.",
+          "example_ko": "우리는 매일 쓰는 돈을 살펴야 해요."
+        },
+        {
+          "no": 4,
+          "category": "도덕/생활",
+          "korean": "절약",
+          "hanja_info": "마디 절(節) · 묶을 약(約)",
+          "meaning": "돈이나 물건을 아껴서 씀",
+          "english": "Saving",
+          "pronunciation": "세이빙",
+          "example_en": "Saving energy helps the earth.",
+          "example_ko": "에너지를 아끼는 것은 지구를 도와요."
+        },
+        {
+          "no": 5,
+          "category": "공동사회/디지털",
+          "korean": "고민",
+          "hanja_info": "쓸 고(苦) · 답답할 민(悶)",
+          "meaning": "마음속으로 깊이 생각하고 걱정함",
+          "english": "Worry",
+          "pronunciation": "워리",
+          "example_en": "Do not have too much worry.",
+          "example_ko": "너무 많이 걱정하지 마세요."
+        },
+        {
+          "no": 6,
+          "category": "공동사회/정보",
+          "korean": "보호",
+          "hanja_info": "지킬 보(保) · 도울 호(護)",
+          "meaning": "소중한 것을 다치지 않게 지킴",
+          "english": "Protection",
+          "pronunciation": "프로텍션",
+          "example_en": "We need strong data protection.",
+          "example_ko": "우리는 안전한 정보 지킴이 필요해요."
+        },
+        {
+          "no": 7,
+          "category": "도덕/성장",
+          "korean": "원칙",
+          "hanja_info": "근원 원(原) · 법 칙(則)",
+          "meaning": "언제나 꼭 지켜야 하는 기본 바탕",
+          "english": "Principle",
+          "pronunciation": "프린시플",
+          "example_en": "Honesty is my first principle.",
+          "example_ko": "정직함은 나의 첫 번째 기본 규칙이에요."
+        },
+        {
+          "no": 8,
+          "category": "도덕/도전",
+          "korean": "후퇴",
+          "hanja_info": "뒤 후(後) · 물러날 퇴(退)",
+          "meaning": "뒤로 물러서거나 양보함",
+          "english": "Retreat",
+          "pronunciation": "리트리트",
+          "example_en": "Never retreat from hard challenges.",
+          "example_ko": "어려운 도전 앞에서 물러서지 말아요."
+        },
+        {
+          "no": 9,
+          "category": "일상/창의",
+          "korean": "발상",
+          "hanja_info": "필 발(發) · 생각 상(想)",
+          "meaning": "새로운 생각을 피워 냄",
+          "english": "Idea",
+          "pronunciation": "아이디어",
+          "example_en": "She shared a bright idea today.",
+          "example_ko": "그녀는 오늘 멋진 생각을 나누었어요."
+        },
+        {
+          "no": 10,
+          "category": "공동사회/성공",
+          "korean": "성공",
+          "hanja_info": "이룰 성(成) · 공 공(功)",
+          "meaning": "원하던 뜻이나 일을 멋지게 이룸",
+          "english": "Success",
+          "pronunciation": "석세스",
+          "example_en": "Hard work brings big success.",
+          "example_ko": "꾸준한 노력이 큰 결실을 이루어요."
+        }
+      ]
+    },
     {
       "id": "20261212",
       "date": "2026년 12월 12일",
