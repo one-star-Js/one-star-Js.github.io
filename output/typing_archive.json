@@ -1,9 +1,127 @@
 {
   "trademark": "One★_Js",
-  "updated_at": "2026-12-14 06:11:30",
-  "total_days": 6,
-  "total_words": 60,
+  "updated_at": "2026-12-15 06:45:20",
+  "total_days": 7,
+  "total_words": 70,
   "days": [
+    {
+      "id": "20261215",
+      "date": "2026년 12월 15일",
+      "pdf_path": "output/20261215_wordcards_10x10.pdf",
+      "script_path": "output/20261215_youtube_script.txt",
+      "cards": [
+        {
+          "no": 1,
+          "category": "도덕/공동사회",
+          "korean": "협박",
+          "hanja_info": "협박할 협(脅) · 재촉할 박(迫)",
+          "meaning": "남을 무섭게 겁을 줌",
+          "english": "Threat",
+          "pronunciation": "스렛",
+          "example_en": "Do not make a threat to others.",
+          "example_ko": "다른 사람을 협박하지 마세요."
+        },
+        {
+          "no": 2,
+          "category": "도덕/공동사회",
+          "korean": "무술",
+          "hanja_info": "호반 무(武) · 재주 술(術)",
+          "meaning": "몸을 지키는 기술",
+          "english": "Martial arts",
+          "pronunciation": "마샬 아츠",
+          "example_en": "He learns martial arts.",
+          "example_ko": "그는 무술을 배워요."
+        },
+        {
+          "no": 3,
+          "category": "일상/공동사회",
+          "korean": "민폐",
+          "hanja_info": "백성 민(民) · 폐할 폐(弊)",
+          "meaning": "남에게 끼치는 피해",
+          "english": "Nuisance",
+          "pronunciation": "뉴선스",
+          "example_en": "Do not cause a nuisance.",
+          "example_ko": "민폐를 끼치지 마세요."
+        },
+        {
+          "no": 4,
+          "category": "일상/공동사회",
+          "korean": "승객",
+          "hanja_info": "탈 승(乘) · 손 객(客)",
+          "meaning": "차나 배를 탄 사람",
+          "english": "Passenger",
+          "pronunciation": "패신저",
+          "example_en": "The passenger is sleeping.",
+          "example_ko": "승객이 잠을 자고 있어요."
+        },
+        {
+          "no": 5,
+          "category": "트렌드/공동사회",
+          "korean": "감시",
+          "hanja_info": "볼 감(監) · 볼 시(視)",
+          "meaning": "몰래 눈여겨 봄",
+          "english": "Surveillance",
+          "pronunciation": "서베일런스",
+          "example_en": "The camera does surveillance.",
+          "example_ko": "카메라는 감시를 해요."
+        },
+        {
+          "no": 6,
+          "category": "트렌드/공동사회",
+          "korean": "논란",
+          "hanja_info": "논할 논(論) · 어려울 난(難)",
+          "meaning": "여러 사람의 말 나눔",
+          "english": "Controversy",
+          "pronunciation": "콘트로버시",
+          "example_en": "It is a big controversy.",
+          "example_ko": "그것은 큰 논란이에요."
+        },
+        {
+          "no": 7,
+          "category": "트렌드",
+          "korean": "편집",
+          "hanja_info": "엮을 편(編) · 모을 집(集)",
+          "meaning": "글이나 그림을 다룸",
+          "english": "Editing",
+          "pronunciation": "에디팅",
+          "example_en": "She likes video editing.",
+          "example_ko": "그녀는 영상 편집을 좋아해요."
+        },
+        {
+          "no": 8,
+          "category": "트렌드",
+          "korean": "기술",
+          "hanja_info": "재주 기(技) · 재주 술(術)",
+          "meaning": "재주와 솜씨",
+          "english": "Technology",
+          "pronunciation": "테크놀로지",
+          "example_en": "AI technology is fast.",
+          "example_ko": "인공지능 기술이 빨라요."
+        },
+        {
+          "no": 9,
+          "category": "트렌드",
+          "korean": "과학",
+          "hanja_info": "과목 과(科) · 배울 학(學)",
+          "meaning": "자연의 이치를 탐구함",
+          "english": "Science",
+          "pronunciation": "사이언스",
+          "example_en": "Science is very fun.",
+          "example_ko": "과학은 아주 재미있어요."
+        },
+        {
+          "no": 10,
+          "category": "트렌드/도덕",
+          "korean": "진실",
+          "hanja_info": "참 진(眞) · 열매 실(實)",
+          "meaning": "거짓이 없는 사실",
+          "english": "Truth",
+          "pronunciation": "트루스",
+          "example_en": "Tell me the truth.",
+          "example_ko": "내게 진실을 말해줘요."
+        }
+      ]
+    },
     {
       "id": "20261214",
       "date": "2026년 12월 14일",
