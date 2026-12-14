@@ -1233,6 +1233,131 @@
     font-weight: 800;
     cursor: pointer;
   }
+
+  /* 모든 모니터(27인치 아이맥 · 일반 MS 윈도우 1080p · 125% 배율)에서 동일하게 상단 44% : 하단 풀와이드 키보드 56% 황금 비율 유지 */
+  .top-header {
+    padding: clamp(5px, 0.75vh, 11px) 20px;
+  }
+  .brand-title {
+    font-size: clamp(17px, 2.0vh, 23px);
+  }
+  .brand-sub {
+    font-size: clamp(11px, 1.15vh, 13.5px);
+  }
+  .tool-btn {
+    padding: clamp(4px, 0.58vh, 7px) clamp(9px, 0.75vw, 13px);
+    font-size: clamp(11.5px, 1.25vh, 13.5px);
+  }
+  .app-shell {
+    padding: clamp(5px, 0.75vh, 10px) 12px;
+    gap: clamp(6px, 0.95vh, 12px);
+    height: calc(100vh - clamp(46px, 5.6vh, 66px));
+  }
+  .sidebar {
+    max-height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    padding: clamp(9px, 1.2vh, 15px);
+    gap: clamp(6px, 0.95vh, 12px);
+  }
+  .main-stage {
+    gap: clamp(6px, 0.9vh, 12px);
+    height: 100%;
+    min-height: 0;
+  }
+  .top-controls-card {
+    padding: clamp(5px, 0.8vh, 10px) 16px;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .mode-tab {
+    padding: clamp(4px, 0.65vh, 9px) clamp(9px, 0.9vw, 17px);
+    font-size: clamp(12px, min(0.92vw, 1.5vh), 18.5px);
+  }
+  .stats-bar {
+    gap: 7px;
+  }
+  .stat-pill {
+    padding: clamp(4px, 0.55vh, 7px) clamp(9px, 0.8vw, 15px);
+  }
+  .stat-pill .s-label {
+    font-size: clamp(11px, min(0.8vw, 1.25vh), 15.5px);
+  }
+  .stat-pill .s-val {
+    font-size: clamp(14px, min(1.12vw, 1.85vh), 24px);
+  }
+  .screen-card {
+    padding: clamp(8px, 1.2vh, 18px) clamp(16px, 1.8vw, 28px);
+    flex-shrink: 0;
+  }
+  .progress-track {
+    height: clamp(6px, 0.75vh, 10px);
+    margin-bottom: clamp(4px, 0.8vh, 12px);
+  }
+  .stage-header-row {
+    margin-bottom: clamp(3px, 0.5vh, 8px);
+    font-size: clamp(12.5px, min(1.0vw, 1.5vh), 19.5px);
+  }
+  .cat-badge {
+    padding: clamp(3px, 0.4vh, 5px) clamp(11px, 0.9vw, 16px);
+    font-size: clamp(12.5px, min(0.95vw, 1.45vh), 18.5px);
+  }
+  .next-queue {
+    padding: clamp(2px, 0.35vh, 4px) 12px;
+    font-size: clamp(12px, min(0.92vw, 1.4vh), 18px);
+  }
+  .prompt-stage {
+    padding: clamp(2px, 0.4vh, 6px) 8px;
+  }
+  .word-mascot-row {
+    margin-bottom: clamp(4px, 0.7vh, 10px);
+  }
+  .target-display {
+    font-size: clamp(36px, min(3.7vw, 5.3vh), 76px);
+    padding: clamp(4px, 0.6vh, 8px) clamp(22px, 2.0vw, 34px);
+  }
+  .target-display.sentence-mode {
+    font-size: clamp(20px, min(2.0vw, 3.1vh), 42px);
+    padding: clamp(8px, 1.1vh, 16px) 24px;
+  }
+  .vocab-helper {
+    margin: clamp(4px, 0.8vh, 12px) 0 clamp(6px, 1.1vh, 16px);
+    gap: clamp(8px, 0.8vw, 14px);
+  }
+  .hanja-pill, .meaning-pill, .pair-pill {
+    padding: clamp(5px, 0.65vh, 9px) clamp(14px, 1.25vw, 23px);
+    font-size: clamp(14.5px, min(1.32vw, 1.9vh), 25.5px);
+  }
+  .speak-mini-btn {
+    padding: clamp(5px, 0.65vh, 9px) clamp(12px, 0.95vw, 18px);
+    font-size: clamp(13.5px, min(1.12vw, 1.7vh), 21.5px);
+  }
+  .typing-input {
+    padding: clamp(6px, 0.95vh, 13px) 22px;
+    font-size: clamp(19px, min(1.85vw, 2.55vh), 35px);
+  }
+  .typing-input.sentence-mode {
+    font-size: clamp(17px, min(1.6vw, 2.25vh), 31px);
+  }
+  .guide-strip {
+    margin-top: clamp(4px, 0.8vh, 13px);
+    min-height: clamp(24px, 2.8vh, 38px);
+  }
+  .finger-guide-badge, .ime-warning {
+    padding: clamp(4px, 0.55vh, 8px) clamp(14px, 1.25vw, 22px);
+    font-size: clamp(13px, min(1.08vw, 1.6vh), 20.5px);
+  }
+  .keyboard-section {
+    padding: clamp(4px, 0.65vh, 10px) 12px clamp(7px, 1.0vh, 14px);
+    min-height: 0;
+    justify-content: flex-start;
+  }
+  .kb-caption-bar {
+    margin-bottom: clamp(3px, 0.5vh, 7px);
+  }
+  .ak68-frame {
+    padding: clamp(6px, 0.85vh, 12px) 13px clamp(8px, 1.05vh, 15px);
+  }
 </style>
 </head>
 <body>
@@ -1353,33 +1478,6 @@
 
       <div class="prompt-stage">
         <div class="word-mascot-row">
-          <!-- 슈퍼마리오 별님 감성의 한별 별님 응원 마스코트 -->
-          <div class="hanbyul-star-widget" title="한별 별님의 응원!">
-            <svg class="hanbyul-star-svg" viewBox="0 0 64 64" aria-hidden="true">
-              <defs>
-                <linearGradient id="starGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FFF59D"/>
-                  <stop offset="52%" stop-color="#FFD43B"/>
-                  <stop offset="100%" stop-color="#F59E0B"/>
-                </linearGradient>
-              </defs>
-              <path d="M32 4 C35 4 39 18 41.5 20 C44 22 59 22 60 25 C61 28 49 37 48 40 C47 43 52 57 49.5 59 C47 61 35 52 32 52 C29 52 17 61 14.5 59 C12 57 17 43 16 40 C15 37 3 28 4 25 C5 22 20 22 22.5 20 C25 18 29 4 32 4 Z"
-                    fill="url(#starGoldGrad)" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
-              <!-- 슈퍼마리오 슈퍼스타 스타일 세로 타원형 반짝 눈동자 -->
-              <ellipse cx="25.5" cy="30" rx="3.1" ry="6.8" fill="#1E293B"/>
-              <ellipse cx="38.5" cy="30" rx="3.1" ry="6.8" fill="#1E293B"/>
-              <ellipse cx="24.6" cy="27.2" rx="1.2" ry="2.2" fill="#FFFFFF"/>
-              <ellipse cx="37.6" cy="27.2" rx="1.2" ry="2.2" fill="#FFFFFF"/>
-              <!-- 발그레 볼터치 -->
-              <ellipse cx="19.5" cy="36" rx="3.2" ry="1.9" fill="#FB7185" opacity="0.65"/>
-              <ellipse cx="44.5" cy="36" rx="3.2" ry="1.9" fill="#FB7185" opacity="0.65"/>
-            </svg>
-            <div class="star-cheer-text">
-              <small>한별 별님 ★</small>
-              <span id="starCheerMsg">오늘도 반짝반짝 출발!</span>
-            </div>
-          </div>
-
           <div id="targetDisplay" class="target-display cute-font">물가</div>
         </div>
 
@@ -2113,9 +2211,6 @@
     input.classList.toggle('sentence-mode', item.isSent);
     document.getElementById('inputWrap').classList.toggle('sentence-wrap', item.isSent);
     input.classList.remove('has-error');
-    const cheers = ['오늘도 반짝반짝 화이팅!', '천천히 정확하게 쳐볼까?', '별 파워 충전 중 ★', '우리 친구 최고야!', '손가락 자리에 집중~!'];
-    const cheerEl = document.getElementById('starCheerMsg');
-    if (cheerEl) cheerEl.textContent = cheers[state.index % cheers.length];
     input.placeholder = item.isSent
       ? '위 문장을 똑같이 따라 치고 [Enter]를 누르세요!'
       : '위 낱말을 치고 [Enter] 또는 [Space]를 누르세요!';
@@ -2269,17 +2364,26 @@
     const sec = document.getElementById('keyboardSection');
     const frame = document.getElementById('ak68Frame');
     if (!sec || !frame) return;
-    const availW = sec.clientWidth - 28;
+    // 아이맥과 MS 윈도우 어디서나 동일하게 가로 폭의 약 96%를 꽉 채우도록 가로폭(--u-px)을 계산
+    const availW = (sec.clientWidth - 24) * 0.96;
     const gapPx = availW > 1300 ? 5 : 4;
     const totalUnits = state.fullNumpad ? 22 : 18;
     const totalGaps = state.fullNumpad ? 19 : 16;
     const fixedOverhead = state.fullNumpad ? 86 : 66;
     const uByWidth = (availW - fixedOverhead - totalGaps * gapPx) / totalUnits;
+    const uPx = Math.max(36, Math.min(115, uByWidth));
+
+    // 세로 높이(--key-h)는 남은 화면 높이에 맞춰 독립 조절하여 가로가 절대 좁아지지 않으면서도 하단 스페이스바 잘림 방지
     const secTop = sec.getBoundingClientRect().top;
-    const availH = window.innerHeight - secTop - 16;
-    const uByHeight = (window.innerHeight >= 720 && availH > 250) ? ((availH - 72) / 5.75) : 999;
-    const uPx = Math.max(36, Math.min(96, uByWidth, Math.max(38, uByHeight)));
+    const availH = window.innerHeight - secTop - 10;
+    let keyH = uPx * 0.88;
+    if (window.innerHeight >= 540 && availH > 140) {
+      const maxKeyH = (availH - 52) / 6.18;
+      keyH = Math.max(26, Math.min(uPx * 0.88, maxKeyH));
+    }
+
     frame.style.setProperty('--u-px', uPx.toFixed(2) + 'px');
+    frame.style.setProperty('--key-h', keyH.toFixed(2) + 'px');
     frame.style.setProperty('--gap-px', gapPx + 'px');
     requestAnimationFrame(() => renderHandOverlay(state.lastAction));
   }
@@ -2395,7 +2499,9 @@
 
     const fRect = frame.getBoundingClientRect();
     if (!fRect.width || !fRect.height) return;
-    const uPx = parseFloat(getComputedStyle(frame).getPropertyValue('--u-px')) || 52;
+    const cs = getComputedStyle(frame);
+    const uPx = parseFloat(cs.getPropertyValue('--u-px')) || 52;
+    const keyH = parseFloat(cs.getPropertyValue('--key-h')) || (uPx * 0.88);
 
     svg.setAttribute('viewBox', `0 0 ${fRect.width} ${fRect.height}`);
 
@@ -2416,8 +2522,8 @@
     const kSpace = keyPos('Space');
     if (!kA || !kF || !kJ || !kSemi || !kSpace) return;
 
-    const valleyY = kA.y + uPx * 1.38;
-    const restOffset = uPx * 0.14;
+    const valleyY = kA.y + keyH * 1.48;
+    const restOffset = keyH * 0.15;
 
     const leftDefs = [
       { id: 'LP', home: kA },
@@ -2462,7 +2568,7 @@
       }
     }
 
-    const naturalRestY = [uPx * 0.26, uPx * 0.09, uPx * 0.01, uPx * 0.11];
+    const naturalRestY = [keyH * 0.28, keyH * 0.10, keyH * 0.01, keyH * 0.12];
     const leftPalmX = (kS.x + kD.x) / 2 + uPx * 0.16;
     const rightPalmX = (kK.x + kL.x) / 2 - uPx * 0.16;
 
@@ -2472,7 +2578,7 @@
       const ty = act ? act.y : d.home.y + naturalRestY[idx];
       const homeBaseX = d.home.x + (palmX - d.home.x) * 0.18;
       const bx = homeBaseX + (tx - d.home.x) * 0.34;
-      const by = Math.max(valleyY + (idx === 0 ? uPx * 0.16 : 0), ty + uPx * 0.86);
+      const by = Math.max(valleyY + (idx === 0 ? keyH * 0.16 : 0), ty + keyH * 0.90);
       return { id: d.id, tx, ty, bx, by };
     });
 
@@ -2482,17 +2588,17 @@
     const ltAct = activeMap['LT'];
     const leftThumb = {
       tx: ltAct ? ltAct.x : kSpace.x - uPx * 0.85,
-      ty: ltAct ? ltAct.y : kSpace.y + uPx * 0.06,
+      ty: ltAct ? ltAct.y : kSpace.y + keyH * 0.06,
       bx: kF.x + uPx * 0.10,
-      by: kSpace.y + uPx * 0.72
+      by: kSpace.y + keyH * 0.78
     };
 
     const rtAct = activeMap['RT'];
     const rightThumb = {
       tx: rtAct ? rtAct.x : kSpace.x + uPx * 0.85,
-      ty: rtAct ? rtAct.y : kSpace.y + uPx * 0.06,
+      ty: rtAct ? rtAct.y : kSpace.y + keyH * 0.06,
       bx: kJ.x - uPx * 0.10,
-      by: kSpace.y + uPx * 0.72
+      by: kSpace.y + keyH * 0.78
     };
 
     // 한컴타자 시그니처 주황색 손끝 터치 포인트 원 (●)
