@@ -69,7 +69,17 @@
     "편집",
     "기술",
     "과학",
-    "진실"
+    "진실",
+    "세금",
+    "인상",
+    "계절",
+    "판매",
+    "창업",
+    "관문",
+    "무역",
+    "협력",
+    "시험",
+    "소신"
   ],
   "english": [
     "symptom",
@@ -141,6 +151,16 @@
     "editing",
     "technology",
     "science",
-    "truth"
+    "truth",
+    "tax",
+    "rise",
+    "season",
+    "sale",
+    "startup",
+    "gateway",
+    "trade",
+    "teamwork",
+    "exam",
+    "belief"
   ]
 }

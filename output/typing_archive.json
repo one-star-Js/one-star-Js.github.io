@@ -1,9 +1,127 @@
 {
   "trademark": "One★_Js",
-  "updated_at": "2026-12-15 06:45:20",
-  "total_days": 7,
-  "total_words": 70,
+  "updated_at": "2026-12-16 06:52:52",
+  "total_days": 8,
+  "total_words": 80,
   "days": [
+    {
+      "id": "20261216",
+      "date": "2026년 12월 16일",
+      "pdf_path": "output/20261216_wordcards_10x10.pdf",
+      "script_path": "output/20261216_youtube_script.txt",
+      "cards": [
+        {
+          "no": 1,
+          "category": "경제",
+          "korean": "세금",
+          "hanja_info": "세금 세(稅) · 금전 금(金)",
+          "meaning": "국가에 내는 돈",
+          "english": "Tax",
+          "pronunciation": "택스",
+          "example_en": "We pay taxes to build roads and schools.",
+          "example_ko": "우리는 도로와 학교를 짓기 위해 세금을 내요."
+        },
+        {
+          "no": 2,
+          "category": "경제",
+          "korean": "인상",
+          "hanja_info": "끌어올릴 인(引) · 높을 상(上)",
+          "meaning": "값이나 양이 올라감",
+          "english": "Rise",
+          "pronunciation": "라이즈",
+          "example_en": "The price rise surprised many shoppers.",
+          "example_ko": "물가 인상은 많은 쇼핑객들을 놀라게 했어요."
+        },
+        {
+          "no": 3,
+          "category": "트렌드",
+          "korean": "계절",
+          "hanja_info": "이을 계(繼) · 마칠 절(節)",
+          "meaning": "한 해를 넷으로 나눈 기간",
+          "english": "Season",
+          "pronunciation": "시즌",
+          "example_en": "Winter is my favorite season of the year.",
+          "example_ko": "겨울은 내가 가장 좋아하는 계절이에요."
+        },
+        {
+          "no": 4,
+          "category": "트렌드",
+          "korean": "판매",
+          "hanja_info": "팔 판(販) · 팔 매(賣)",
+          "meaning": "물건을 남에게 파는 일",
+          "english": "Sale",
+          "pronunciation": "세일",
+          "example_en": "Ice cream sale is high even in winter.",
+          "example_ko": "겨울에도 아이스크림 판매가 높아요."
+        },
+        {
+          "no": 5,
+          "category": "공동사회",
+          "korean": "창업",
+          "hanja_info": "시작할 창(創) · 업업 업(業)",
+          "meaning": "회사를 처음으로 세움",
+          "english": "Startup",
+          "pronunciation": "스타트업",
+          "example_en": "He made a successful tech startup.",
+          "example_ko": "그는 성공적인 기술 스타트업을 만들었어요."
+        },
+        {
+          "no": 6,
+          "category": "공동사회",
+          "korean": "관문",
+          "hanja_info": "빗장 관(關) · 문 문(門)",
+          "meaning": "드나드는 커다란 문",
+          "english": "Gateway",
+          "pronunciation": "게이트웨이",
+          "example_en": "Hard work is the gateway to success.",
+          "example_ko": "노력은 성공으로 가는 관문이에요."
+        },
+        {
+          "no": 7,
+          "category": "공동사회",
+          "korean": "무역",
+          "hanja_info": "힘쓸 무(務) · 바꿀 역(易)",
+          "meaning": "나라와 나라 사이의 상거래",
+          "english": "Trade",
+          "pronunciation": "트레이드",
+          "example_en": "Good trade helps countries grow together.",
+          "example_ko": "좋은 무역은 나라들이 함께 성장하게 도와요."
+        },
+        {
+          "no": 8,
+          "category": "공동사회",
+          "korean": "협력",
+          "hanja_info": "화할 협(協) · 힘쓸 력(力)",
+          "meaning": "힘을 합하여 서로 도옴",
+          "english": "Teamwork",
+          "pronunciation": "팀워크",
+          "example_en": "Teamwork makes big dreams come true.",
+          "example_ko": "협력은 큰 꿈을 이루어지게 해요."
+        },
+        {
+          "no": 9,
+          "category": "도덕",
+          "korean": "시험",
+          "hanja_info": "익힐 시(試) · 시험 험(驗)",
+          "meaning": "실력을 알아보기 위한 테스트",
+          "english": "Exam",
+          "pronunciation": "이그잼",
+          "example_en": "She studied hard for the math exam.",
+          "example_ko": "그녀는 수학 시험을 위해 열심히 공부했어요."
+        },
+        {
+          "no": 10,
+          "category": "도덕",
+          "korean": "소신",
+          "hanja_info": "바 바(所) · 믿을 신(信)",
+          "meaning": "굳게 믿고 있는 생각",
+          "english": "Belief",
+          "pronunciation": "빌리프",
+          "example_en": "Stick to your belief with a brave heart.",
+          "example_ko": "용기 있는 마음으로 자신의 소신을 지키세오."
+        }
+      ]
+    },
     {
       "id": "20261215",
       "date": "2026년 12월 15일",
