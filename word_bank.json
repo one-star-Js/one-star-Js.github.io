@@ -79,7 +79,17 @@
     "무역",
     "협력",
     "시험",
-    "소신"
+    "소신",
+    "통합",
+    "운항",
+    "자동",
+    "실험",
+    "보장",
+    "이동",
+    "프리미엄",
+    "식재료",
+    "침해",
+    "권리"
   ],
   "english": [
     "symptom",
@@ -161,6 +171,16 @@
     "trade",
     "teamwork",
     "exam",
-    "belief"
+    "belief",
+    "integration",
+    "operation",
+    "automatic",
+    "experiment",
+    "guarantee",
+    "movement",
+    "premium",
+    "ingredient",
+    "infringement",
+    "right"
   ]
 }
