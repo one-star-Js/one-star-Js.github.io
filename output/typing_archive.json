@@ -1,9 +1,127 @@
 {
   "trademark": "One★_Js",
-  "updated_at": "2026-12-17 06:23:14",
-  "total_days": 9,
-  "total_words": 90,
+  "updated_at": "2026-12-18 06:19:57",
+  "total_days": 10,
+  "total_words": 100,
   "days": [
+    {
+      "id": "20261218",
+      "date": "2026년 12월 18일",
+      "pdf_path": "output/20261218_wordcards_10x10.pdf",
+      "script_path": "output/20261218_youtube_script.txt",
+      "cards": [
+        {
+          "no": 1,
+          "category": "트렌드",
+          "korean": "변신",
+          "hanja_info": "바꿀 변(變) · 몸 신(身)",
+          "meaning": "모습이 다르게 바뀜",
+          "english": "Transformation",
+          "pronunciation": "트랜스포메이션",
+          "example_en": "The robot shows a big transformation.",
+          "example_ko": "로봇이 큰 변신을 보여줍니다."
+        },
+        {
+          "no": 2,
+          "category": "트렌드",
+          "korean": "미래",
+          "hanja_info": "아닐 미(未) · 올 래(來)",
+          "meaning": "아직 오지 않은 앞으로의 시간",
+          "english": "Future",
+          "pronunciation": "퓨처",
+          "example_en": "We are dreaming of a bright future.",
+          "example_ko": "우리는 밝은 미래를 꿈꿉니다."
+        },
+        {
+          "no": 3,
+          "category": "공동사회",
+          "korean": "협동",
+          "hanja_info": "도울 협(協) · 한 동(同)",
+          "meaning": "여럿이 힘을 합하여 서로 돕다",
+          "english": "Cooperation",
+          "pronunciation": "코오퍼레이션",
+          "example_en": "Cooperation makes difficult tasks easy.",
+          "example_ko": "협동하면 어려운 일도 쉬워져요."
+        },
+        {
+          "no": 4,
+          "category": "공동사회",
+          "korean": "바다",
+          "hanja_info": "[순우리말]",
+          "meaning": "넓고 푸른 커다란 소금물 벌판",
+          "english": "Sea",
+          "pronunciation": "씨",
+          "example_en": "Ships sail across the blue sea.",
+          "example_ko": "배들이 푸른 바다를 건너갑니다."
+        },
+        {
+          "no": 5,
+          "category": "도덕",
+          "korean": "존중",
+          "hanja_info": "높을 존(尊) · 무거울 중(重)",
+          "meaning": "서로를 소중하고 귀하게 여기기",
+          "english": "Respect",
+          "pronunciation": "리스펙트",
+          "example_en": "Always treat others with respect.",
+          "example_ko": "항상 다른 사람을 존중하세요."
+        },
+        {
+          "no": 6,
+          "category": "도덕",
+          "korean": "평등",
+          "hanja_info": "평평할 평(平) · 한가지 등(等)",
+          "meaning": "차별 없이 모두가 똑같이 대우받음",
+          "english": "Equality",
+          "pronunciation": "이퀄리티",
+          "example_en": "True equality is important for all.",
+          "example_ko": "진정한 평등은 모두에게 중요해요."
+        },
+        {
+          "no": 7,
+          "category": "일상",
+          "korean": "만남",
+          "hanja_info": "[순우리말]",
+          "meaning": "서로 얼굴을 마주 대하여 대함",
+          "english": "Meeting",
+          "pronunciation": "미팅",
+          "example_en": "Their pleasant meeting brings a smile.",
+          "example_ko": "그들의 즐거운 만남이 미소를 줍니다."
+        },
+        {
+          "no": 8,
+          "category": "일상",
+          "korean": "요리",
+          "hanja_info": "헤아릴 료(料) · 다스릴 리(理)",
+          "meaning": "먹기 좋게 음식을 맛있게 만들기",
+          "english": "Cooking",
+          "pronunciation": "쿠킹",
+          "example_en": "Cooking delicious food is so fun.",
+          "example_ko": "맛있는 요리를 만드는 것은 재밌어요."
+        },
+        {
+          "no": 9,
+          "category": "트렌드",
+          "korean": "조절",
+          "hanja_info": "고를 조(調) · 마디 절(節)",
+          "meaning": "알맞은 정도로 맞추어 나가기",
+          "english": "Control",
+          "pronunciation": "컨트롤",
+          "example_en": "Self control helps us use phones wisely.",
+          "example_ko": "자기 조절은 폰을 현명하게 쓰게 해요."
+        },
+        {
+          "no": 10,
+          "category": "트렌드",
+          "korean": "책임",
+          "hanja_info": "꾸짖을 책(責) · 맡을 임(任)",
+          "meaning": "맡은 일이나 임무를 다하는 마음",
+          "english": "Responsibility",
+          "pronunciation": "리스폰시빌리티",
+          "example_en": "Take responsibility for your own actions.",
+          "example_ko": "자신의 행동에 책임을 져야 해요."
+        }
+      ]
+    },
     {
       "id": "20261217",
       "date": "2026년 12월 17일",
