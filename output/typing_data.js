@@ -1,10 +1,128 @@
 // One★_Js 아침 10분 타자연습 자동 생성 누적 데이터 (수동 편집 불필요)
 window.ONESTAR_TYPING_ARCHIVE = {
   "trademark": "One★_Js",
-  "updated_at": "2026-12-18 06:19:57",
-  "total_days": 10,
-  "total_words": 100,
+  "updated_at": "2026-12-19 06:17:37",
+  "total_days": 11,
+  "total_words": 110,
   "days": [
+    {
+      "id": "20261219",
+      "date": "2026년 12월 19일",
+      "pdf_path": "output/20261219_wordcards_10x10.pdf",
+      "script_path": "output/20261219_youtube_script.txt",
+      "cards": [
+        {
+          "no": 1,
+          "category": "공동사회/트렌드",
+          "korean": "정상",
+          "hanja_info": "곧을 정(正) · 위 상(上)",
+          "meaning": "서로 다른 나라의 대표가 만나서 중요한 일을 이야기해요.",
+          "english": "Summit",
+          "pronunciation": "써밋",
+          "example_en": "The leaders held a summit to talk about peace.",
+          "example_ko": "대표들은 평화를 위해 정상회담을 했어요."
+        },
+        {
+          "no": 2,
+          "category": "일상/경제",
+          "korean": "회생",
+          "hanja_info": "돌아올 회(回) · 날 생(生)",
+          "meaning": "어려운 상황을 이겨내고 다시 살아나는 것을 말해요.",
+          "english": "Revival",
+          "pronunciation": "리바이브얼",
+          "example_en": "The company is trying for a revival.",
+          "example_ko": "그 회사는 다시 살아나려고 노력 중이에요."
+        },
+        {
+          "no": 3,
+          "category": "도덕/일상",
+          "korean": "침해",
+          "hanja_info": "침범할 침(侵) · 해칠 해(害)",
+          "meaning": "남의 것을 함부로 빼앗거나 방해하는 행동이에요.",
+          "english": "Violation",
+          "pronunciation": "바이얼레이션",
+          "example_en": "Don't cause a violation of privacy.",
+          "example_ko": "사생활을 침해하지 않도록 조심하세요."
+        },
+        {
+          "no": 4,
+          "category": "공동사회/트렌드",
+          "korean": "별장",
+          "hanja_info": "따로 별(別) · 집 장(莊)",
+          "meaning": "평소에 사는 집 말고, 쉬기 위해 따로 만든 집이에요.",
+          "english": "Villa",
+          "pronunciation": "빌라",
+          "example_en": "They spent the holiday at the villa.",
+          "example_ko": "그들은 별장에서 휴가를 보냈어요."
+        },
+        {
+          "no": 5,
+          "category": "트렌드/일상",
+          "korean": "데뷔",
+          "hanja_info": "[외래어]",
+          "meaning": "사람들 앞에 처음으로 나타나 활동을 시작하는 거예요.",
+          "english": "Debut",
+          "pronunciation": "데뷰",
+          "example_en": "The new group will have a stage debut.",
+          "example_ko": "새로운 팀이 무대에서 데뷔할 거예요."
+        },
+        {
+          "no": 6,
+          "category": "공동사회/과학",
+          "korean": "해역",
+          "hanja_info": "바다 해(海) · 지역 역(域)",
+          "meaning": "바다의 일부분을 나누어 부르는 구역이에요.",
+          "english": "Waters",
+          "pronunciation": "워터스",
+          "example_en": "There was a quake in the nearby waters.",
+          "example_ko": "근처 해역에서 지진이 발생했어요."
+        },
+        {
+          "no": 7,
+          "category": "도덕/일상",
+          "korean": "개인정보",
+          "hanja_info": "개인 개(個) · 사람 인(人) · 정할 정(情) · 알릴 보(報)",
+          "meaning": "나만 알고 있어야 하는 내 이름, 주소, 번호예요.",
+          "english": "Personal data",
+          "pronunciation": "펄서널 데이타",
+          "example_en": "Protect your personal data online.",
+          "example_ko": "인터넷에서 개인정보를 보호하세요."
+        },
+        {
+          "no": 8,
+          "category": "트렌드/경제",
+          "korean": "지진",
+          "hanja_info": "땅 지(地) · 흔들릴 진(震)",
+          "meaning": "땅이 갑자기 크게 흔들리는 무서운 자연 현상이에요.",
+          "english": "Earthquake",
+          "pronunciation": "얼스퀘이크",
+          "example_en": "An earthquake shook the ground.",
+          "example_ko": "지진으로 땅이 크게 흔들렸어요."
+        },
+        {
+          "no": 9,
+          "category": "공동사회/도덕",
+          "korean": "기적",
+          "hanja_info": "기이할 기(奇) · 자취 적(跡)",
+          "meaning": "상식으로는 도저히 일어날 수 없는 놀라운 일이에요.",
+          "english": "Wonder",
+          "pronunciation": "원더",
+          "example_en": "The recovery was a medical wonder.",
+          "example_ko": "회복은 의학적인 기적이었어요."
+        },
+        {
+          "no": 10,
+          "category": "일상/사회",
+          "korean": "정년",
+          "hanja_info": "바를 정(正) · 해 년(年)",
+          "meaning": "회사에서 일할 수 있는 나이의 한계를 말해요.",
+          "english": "Retirement age",
+          "pronunciation": "리타이어먼트 에이지",
+          "example_en": "The government raised the retirement age.",
+          "example_ko": "정부가 정년 나이를 높였어요."
+        }
+      ]
+    },
     {
       "id": "20261218",
       "date": "2026년 12월 18일",
