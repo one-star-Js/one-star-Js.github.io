@@ -1,10 +1,128 @@
 // One★_Js 아침 10분 타자연습 자동 생성 누적 데이터 (수동 편집 불필요)
 window.ONESTAR_TYPING_ARCHIVE = {
   "trademark": "One★_Js",
-  "updated_at": "2026-12-19 06:17:37",
-  "total_days": 11,
-  "total_words": 110,
+  "updated_at": "2026-12-21 06:30:02",
+  "total_days": 12,
+  "total_words": 120,
   "days": [
+    {
+      "id": "20261221",
+      "date": "2026년 12월 21일",
+      "pdf_path": "output/20261221_wordcards_10x10.pdf",
+      "script_path": "output/20261221_youtube_script.txt",
+      "cards": [
+        {
+          "no": 1,
+          "category": "트렌드/기술",
+          "korean": "보안",
+          "hanja_info": "지킬 보(保) · 편안할 안(安)",
+          "meaning": "위험하지 않게 잘 지키는 것",
+          "english": "Security",
+          "pronunciation": "세큐리티",
+          "example_en": "Digital security keeps our data safe.",
+          "example_ko": "디지털 보안은 우리의 정보를 지켜요."
+        },
+        {
+          "no": 2,
+          "category": "트렌드/기술",
+          "korean": "학과",
+          "hanja_info": "배울 학(學) · 과목 과(科)",
+          "meaning": "학교에서 공부하는 전문 분야",
+          "english": "Major",
+          "pronunciation": "메이저",
+          "example_en": "She studies in the computer major.",
+          "example_ko": "그녀는 컴퓨터 학과에서 공부해요."
+        },
+        {
+          "no": 3,
+          "category": "트렌드/경제",
+          "korean": "공간",
+          "hanja_info": "빌 공(空) · 사이 간(間)",
+          "meaning": "사람이나 물건이 있는 빈자리",
+          "english": "Space",
+          "pronunciation": "스페이스",
+          "example_en": "This is a quiet study space.",
+          "example_ko": "여기는 조용한 공부 공간이에요."
+        },
+        {
+          "no": 4,
+          "category": "트렌드/경제",
+          "korean": "맞춤",
+          "hanja_info": "[순우리말]",
+          "meaning": "어떤 대상이나 조건에 딱 알맞게 함",
+          "english": "Custom",
+          "pronunciation": "커스텀",
+          "example_en": "I ordered a custom birthday cake.",
+          "example_ko": "나는 맞춤 생일 케이크를 주문했다."
+        },
+        {
+          "no": 5,
+          "category": "공동사회",
+          "korean": "어린이",
+          "hanja_info": "[순우리말]",
+          "meaning": "나이가 어린 사람들을 부르는 말",
+          "english": "Child",
+          "pronunciation": "차일드",
+          "example_en": "The child crosses the road safely.",
+          "example_ko": "어린이가 안전하게 길을 건너요."
+        },
+        {
+          "no": 6,
+          "category": "공동사회",
+          "korean": "단속",
+          "hanja_info": "끊을 단(斷) · 묶을 속(束)",
+          "meaning": "규칙을 잘 지키는지 엄격히 살핌",
+          "english": "Crackdown",
+          "pronunciation": "크랙다운",
+          "example_en": "Police started a traffic crackdown.",
+          "example_ko": "경찰이 교통 단속을 시작했어요."
+        },
+        {
+          "no": 7,
+          "category": "도덕/경제",
+          "korean": "연금",
+          "hanja_info": "해 연(年) · 쇠 금(金)",
+          "meaning": "나중에 쓸 수 있게 타는 돈",
+          "english": "Pension",
+          "pronunciation": "펜션",
+          "example_en": "Grandpa receives his monthly pension.",
+          "example_ko": "할아버지는 매달 연금을 받으세요."
+        },
+        {
+          "no": 8,
+          "category": "도덕/경제",
+          "korean": "주식",
+          "hanja_info": "그루 주(株) · 법 식(式)",
+          "meaning": "회사의 조각을 나누어 가진 증서",
+          "english": "Stock",
+          "pronunciation": "스탁",
+          "example_en": "He bought shares of tech stock.",
+          "example_ko": "그는 기술 회사 주식을 샀어요."
+        },
+        {
+          "no": 9,
+          "category": "일상",
+          "korean": "다툼",
+          "hanja_info": "[순우리말]",
+          "meaning": "서로 의견이 달라 옥신각신함",
+          "english": "Fight",
+          "pronunciation": "파이트",
+          "example_en": "Friends should resolve a fight kindly.",
+          "example_ko": "친구들은 다툼을 다정하게 풀어야 해요."
+        },
+        {
+          "no": 10,
+          "category": "일상",
+          "korean": "질서",
+          "hanja_info": "차례 질(秩) · 차례 서(序)",
+          "meaning": "여럿이 함께 지켜야 할 바른 차례",
+          "english": "Order",
+          "pronunciation": "오더",
+          "example_en": "We must keep good order in line.",
+          "example_ko": "우리는 줄을 설 때 질서를 지켜요."
+        }
+      ]
+    },
     {
       "id": "20261219",
       "date": "2026년 12월 19일",

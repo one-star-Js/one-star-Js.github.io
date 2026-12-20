@@ -107,7 +107,17 @@
     "해역",
     "개인정보",
     "지진",
-    "정년"
+    "정년",
+    "보안",
+    "학과",
+    "공간",
+    "맞춤",
+    "어린이",
+    "단속",
+    "연금",
+    "주식",
+    "다툼",
+    "질서"
   ],
   "english": [
     "symptom",
@@ -219,6 +229,16 @@
     "personal data",
     "earthquake",
     "wonder",
-    "retirement age"
+    "retirement age",
+    "security",
+    "major",
+    "space",
+    "custom",
+    "child",
+    "crackdown",
+    "pension",
+    "stock",
+    "fight",
+    "order"
   ]
 }
