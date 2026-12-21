@@ -117,7 +117,17 @@
     "연금",
     "주식",
     "다툼",
-    "질서"
+    "질서",
+    "동지",
+    "추위",
+    "냄새",
+    "관객",
+    "매장",
+    "반전",
+    "요청",
+    "미소",
+    "영상",
+    "변화"
   ],
   "english": [
     "symptom",
@@ -239,6 +249,16 @@
     "pension",
     "stock",
     "fight",
-    "order"
+    "order",
+    "solstice",
+    "cold",
+    "smell",
+    "audience",
+    "store",
+    "twist",
+    "request",
+    "smile",
+    "video",
+    "change"
   ]
 }

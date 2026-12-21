@@ -1,10 +1,128 @@
 // One★_Js 아침 10분 타자연습 자동 생성 누적 데이터 (수동 편집 불필요)
 window.ONESTAR_TYPING_ARCHIVE = {
   "trademark": "One★_Js",
-  "updated_at": "2026-12-21 06:30:02",
-  "total_days": 12,
-  "total_words": 120,
+  "updated_at": "2026-12-22 06:22:11",
+  "total_days": 13,
+  "total_words": 130,
   "days": [
+    {
+      "id": "20261222",
+      "date": "2026년 12월 22일",
+      "pdf_path": "output/20261222_wordcards_10x10.pdf",
+      "script_path": "output/20261222_youtube_script.txt",
+      "cards": [
+        {
+          "no": 1,
+          "category": "일상/날씨",
+          "korean": "동지",
+          "hanja_info": "겨울 동(冬) · 이를 지(至)",
+          "meaning": "밤이 가장 긴 날",
+          "english": "Solstice",
+          "pronunciation": "솔스티스",
+          "example_en": "The winter solstice brings long nights.",
+          "example_ko": "동지가 되면 밤이 가장 길어요."
+        },
+        {
+          "no": 2,
+          "category": "일상/날씨",
+          "korean": "추위",
+          "hanja_info": "[순우리말]",
+          "meaning": "날씨가 찬 느낌",
+          "english": "Cold",
+          "pronunciation": "콜드",
+          "example_en": "It is very cold outside today.",
+          "example_ko": "오늘 날씨가 정말 추워요."
+        },
+        {
+          "no": 3,
+          "category": "트렌드/문화",
+          "korean": "냄새",
+          "hanja_info": "[순우리말]",
+          "meaning": "코로 맡는 향이나 악취",
+          "english": "Smell",
+          "pronunciation": "스멜",
+          "example_en": "I can smell something delicious.",
+          "example_ko": "맛있는 냄새가 나고 있어요."
+        },
+        {
+          "no": 4,
+          "category": "트렌드/문화",
+          "korean": "관객",
+          "hanja_info": "볼 관(觀) · 손 객(客)",
+          "meaning": "영화나 공연을 보는 사람",
+          "english": "Audience",
+          "pronunciation": "오디언스",
+          "example_en": "The audience loved the movie.",
+          "example_ko": "관객들이 모두 영화를 좋아해요."
+        },
+        {
+          "no": 5,
+          "category": "공동사회",
+          "korean": "매장",
+          "hanja_info": "팔 매(賣) · 마당 장(場)",
+          "meaning": "물건을 파는 가게",
+          "english": "Store",
+          "pronunciation": "스토어",
+          "example_en": "This store has many cool items.",
+          "example_ko": "이 매장에는 멋진 물건이 많아요."
+        },
+        {
+          "no": 6,
+          "category": "공동사회",
+          "korean": "반전",
+          "hanja_info": "돌이킬 반(反) · 구를 전(轉)",
+          "meaning": "상황이 싹 뒤바뀜",
+          "english": "Twist",
+          "pronunciation": "트위스트",
+          "example_en": "The ending had a huge twist.",
+          "example_ko": "이야기 결말에 큰 반전이 있어요."
+        },
+        {
+          "no": 7,
+          "category": "트렌드",
+          "korean": "요청",
+          "hanja_info": "요긴할 요(要) · 청할 청(請)",
+          "meaning": "무엇을 해달라고 부탁함",
+          "english": "Request",
+          "pronunciation": "리퀘스트",
+          "example_en": "She made a special request.",
+          "example_ko": "그녀가 특별한 요청을 했어요."
+        },
+        {
+          "no": 8,
+          "category": "도덕",
+          "korean": "미소",
+          "hanja_info": "작을 미(微) · 웃을 소(笑)",
+          "meaning": "소리 없이 부드럽게 웃음",
+          "english": "Smile",
+          "pronunciation": "스마일",
+          "example_en": "She gave me a warm smile.",
+          "example_ko": "그녀가 따뜻한 미소를 지었어요."
+        },
+        {
+          "no": 9,
+          "category": "트렌드",
+          "korean": "영상",
+          "hanja_info": "비칠 영(影) · 형상 상(像)",
+          "meaning": "화면에 비치는 움직이는 그림",
+          "english": "Video",
+          "pronunciation": "비디오",
+          "example_en": "I watched a fun online video.",
+          "example_ko": "나는 재미있는 영상을 보았어요."
+        },
+        {
+          "no": 10,
+          "category": "트렌드",
+          "korean": "변화",
+          "hanja_info": "변할 변(變) · 될 화(化)",
+          "meaning": "모양이나 태도가 달라짐",
+          "english": "Change",
+          "pronunciation": "체인지",
+          "example_en": "Big changes are coming soon.",
+          "example_ko": "곧 커다란 변화가 찾아와요."
+        }
+      ]
+    },
     {
       "id": "20261221",
       "date": "2026년 12월 21일",
