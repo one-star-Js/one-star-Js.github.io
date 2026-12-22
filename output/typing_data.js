@@ -1,10 +1,128 @@
 // One★_Js 아침 10분 타자연습 자동 생성 누적 데이터 (수동 편집 불필요)
 window.ONESTAR_TYPING_ARCHIVE = {
   "trademark": "One★_Js",
-  "updated_at": "2026-12-22 06:22:11",
-  "total_days": 13,
-  "total_words": 130,
+  "updated_at": "2026-12-23 06:20:55",
+  "total_days": 14,
+  "total_words": 140,
   "days": [
+    {
+      "id": "20261223",
+      "date": "2026년 12월 23일",
+      "pdf_path": "output/20261223_wordcards_10x10.pdf",
+      "script_path": "output/20261223_youtube_script.txt",
+      "cards": [
+        {
+          "no": 1,
+          "category": "일상/경제",
+          "korean": "수령",
+          "hanja_info": "받을 수(收) · 거둘 령(領)",
+          "meaning": "돈이나 물건을 받아 가지는 것",
+          "english": "Receipt",
+          "pronunciation": "리시트",
+          "example_en": "I got a receipt for the prize.",
+          "example_ko": "나는 상금 수령증을 받았어요."
+        },
+        {
+          "no": 2,
+          "category": "일상/트렌드",
+          "korean": "인터넷",
+          "hanja_info": "[외래어]",
+          "meaning": "컴퓨터로 세계를 연결한 통신망",
+          "english": "Internet",
+          "pronunciation": "인터넷",
+          "example_en": "We use the internet every day.",
+          "example_ko": "우리는 매일 인터넷을 써요."
+        },
+        {
+          "no": 3,
+          "category": "도덕/경제",
+          "korean": "체납",
+          "hanja_info": "막힐 체(滯) · 바칠 납(納)",
+          "meaning": "내야 할 돈이나 세금을 안 낸 것",
+          "english": "Default",
+          "pronunciation": "디폴트",
+          "example_en": "Avoid default by paying taxes.",
+          "example_ko": "세금을 내어 체납을 막아요."
+        },
+        {
+          "no": 4,
+          "category": "도덕/사회",
+          "korean": "독촉",
+          "hanja_info": "재촉할 독(督) · 촉구할 촉(促)",
+          "meaning": "일이나 세금을 빨리 하라고 재촉함",
+          "english": "Urge",
+          "pronunciation": "어지",
+          "example_en": "Do not wait for tax urges.",
+          "example_ko": "독촉 전에 미리 세금을 내요."
+        },
+        {
+          "no": 5,
+          "category": "트렌드",
+          "korean": "유행",
+          "hanja_info": "흐를 유(流) · 다닐 행(行)",
+          "meaning": "많은 사람들이 따라서 좋아하고 쓰는 것",
+          "english": "Trend",
+          "pronunciation": "트렌드",
+          "example_en": "This dessert is a big trend.",
+          "example_ko": "이 디저트는 큰 유행이에요."
+        },
+        {
+          "no": 6,
+          "category": "트렌드",
+          "korean": "속도",
+          "hanja_info": "빠를 속(速) · 법도 도(度)",
+          "meaning": "움직이거나 지나가는 빠름의 정도",
+          "english": "Speed",
+          "pronunciation": "스피드",
+          "example_en": "Trends change at high speed.",
+          "example_ko": "유행은 빠른 스피드로 변해요."
+        },
+        {
+          "no": 7,
+          "category": "공동사회",
+          "korean": "재생",
+          "hanja_info": "다시 재(再) · 날 생(生)",
+          "meaning": "낡거나 오래된 것을 새롭게 살려냄",
+          "english": "Renewal",
+          "pronunciation": "리뉴얼",
+          "example_en": "Old areas need renewal.",
+          "example_ko": "낡은 지역엔 재생이 필요해요."
+        },
+        {
+          "no": 8,
+          "category": "공동사회",
+          "korean": "선정",
+          "hanja_info": "가릴 선(選) · 정할 정(定)",
+          "meaning": "여럿 중에서 알맞은 것을 뽑음",
+          "english": "Selection",
+          "pronunciation": "셀렉션",
+          "example_en": "Good places got selection.",
+          "example_ko": "좋은 곳들이 공모에 선정됐어요."
+        },
+        {
+          "no": 9,
+          "category": "일상/날씨",
+          "korean": "기온",
+          "hanja_info": "기운 기(氣) · 따뜻할 온(溫)",
+          "meaning": "공기의 차고 따뜻한 정도",
+          "english": "Temperature",
+          "pronunciation": "템퍼러처",
+          "example_en": "Check the temperature today.",
+          "example_ko": "오늘의 기온을 확인해요."
+        },
+        {
+          "no": 10,
+          "category": "일상/날씨",
+          "korean": "대기",
+          "hanja_info": "큰 대(大) · 기운 기(氣)",
+          "meaning": "지구를 둘러싸고 있는 공기층",
+          "english": "Atmosphere",
+          "pronunciation": "애트모스피어",
+          "example_en": "Clean air protects atmosphere.",
+          "example_ko": "깨끗한 공기가 대기를 지켜요."
+        }
+      ]
+    },
     {
       "id": "20261222",
       "date": "2026년 12월 22일",

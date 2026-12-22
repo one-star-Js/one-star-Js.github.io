@@ -127,7 +127,17 @@
     "요청",
     "미소",
     "영상",
-    "변화"
+    "변화",
+    "수령",
+    "인터넷",
+    "체납",
+    "독촉",
+    "유행",
+    "속도",
+    "재생",
+    "선정",
+    "기온",
+    "대기"
   ],
   "english": [
     "symptom",
@@ -259,6 +269,16 @@
     "request",
     "smile",
     "video",
-    "change"
+    "change",
+    "receipt",
+    "internet",
+    "default",
+    "urge",
+    "trend",
+    "speed",
+    "renewal",
+    "selection",
+    "temperature",
+    "atmosphere"
   ]
 }
