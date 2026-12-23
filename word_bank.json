@@ -137,7 +137,17 @@
     "재생",
     "선정",
     "기온",
-    "대기"
+    "대기",
+    "이자",
+    "환원",
+    "지정",
+    "통제",
+    "탄핵",
+    "규탄",
+    "신기능",
+    "조사",
+    "태권도",
+    "행복"
   ],
   "english": [
     "symptom",
@@ -279,6 +289,15 @@
     "renewal",
     "selection",
     "temperature",
-    "atmosphere"
+    "atmosphere",
+    "interest",
+    "return",
+    "designation",
+    "impeachment",
+    "condemnation",
+    "new feature",
+    "investigation",
+    "taekwondo",
+    "happiness"
   ]
 }

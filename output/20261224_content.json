@@ -1,0 +1,116 @@
+{
+  "date": "2026년 12월 24일",
+  "cards": [
+    {
+      "no": 1,
+      "category": "경제/트렌드",
+      "korean": "이자",
+      "hanja_info": "갚을 이(利) · 놈 자(者)",
+      "meaning": "돈을 빌린 대가로 내는 추가 금액",
+      "english": "interest",
+      "pronunciation": "인터레스트",
+      "example_en": "You pay interest when you borrow money.",
+      "example_ko": "돈을 빌리면 이자를 내야 해요."
+    },
+    {
+      "no": 2,
+      "category": "경제/트렌드",
+      "korean": "환원",
+      "hanja_info": "돌아올 환(還) · 근원 원(源)",
+      "meaning": "원래 있던 자리나 상태로 되돌림",
+      "english": "return",
+      "pronunciation": "리턴",
+      "example_en": "The company gave a return to shareholders.",
+      "example_ko": "회사가 주인에게 이익을 돌려주었어요."
+    },
+    {
+      "no": 3,
+      "category": "공동사회",
+      "korean": "지정",
+      "hanja_info": "가리킬 지(指) · 정할 정(定)",
+      "meaning": "여럿 중에서 딱 하나를 골라 정함",
+      "english": "designation",
+      "pronunciation": "데지그네이션",
+      "example_en": "The hospital got a special designation.",
+      "example_ko": "그 병원은 특별한 곳으로 정해졌어요."
+    },
+    {
+      "no": 4,
+      "category": "공동사회",
+      "korean": "통제",
+      "hanja_info": "거느릴 통(統) · 절제할 제(制)",
+      "meaning": "함부로 하지 못하게 꽉 묶어 막음",
+      "english": "control",
+      "pronunciation": "컨트롤",
+      "example_en": "They have strict export control laws.",
+      "example_ko": "물건을 보내는 것을 엄격히 막아요."
+    },
+    {
+      "no": 5,
+      "category": "도덕/일상",
+      "korean": "탄핵",
+      "hanja_info": "탄핵할 탄(彈) · 탄핵할 핵(劾)",
+      "meaning": "나쁜 일을 한 높은 사람을 벌함",
+      "english": "impeachment",
+      "pronunciation": "임피치먼트",
+      "example_en": "They called for his impeachment.",
+      "example_ko": "사람들이 그를 그만두게 하려 해요."
+    },
+    {
+      "no": 6,
+      "category": "도덕/일상",
+      "korean": "규탄",
+      "hanja_info": "꾸짖을 규(糾) · 탄핵할 탄(彈)",
+      "meaning": "잘못을 크게 꾸짖고 나무람",
+      "english": "condemnation",
+      "pronunciation": "콘뎀네이션",
+      "example_en": "People gathered for condemnation.",
+      "example_ko": "잘못을 따지기 위해 모였어요."
+    },
+    {
+      "no": 7,
+      "category": "트렌드/일상",
+      "korean": "신기능",
+      "hanja_info": "새 신(新) · 기틀 기(機) · 능력 능(能)",
+      "meaning": "새롭게 만들어진 아주 특별한 재주",
+      "english": "new feature",
+      "pronunciation": "뉴 피처",
+      "example_en": "This AI has a cool new feature.",
+      "example_ko": "이 기계엔 새로운 재주가 있어요."
+    },
+    {
+      "no": 8,
+      "category": "트렌드/일상",
+      "korean": "조사",
+      "hanja_info": "살필 조(査) · 조사할 사(査)",
+      "meaning": "무슨 일인지 자세히 살펴보는 것",
+      "english": "investigation",
+      "pronunciation": "인베스티게이션",
+      "example_en": "The police started an investigation.",
+      "example_ko": "경찰이 자세히 살펴보고 있어요."
+    },
+    {
+      "no": 9,
+      "category": "공동사회",
+      "korean": "태권도",
+      "hanja_info": "클 태(太) · 주먹 권(拳) · 길 도(道)",
+      "meaning": "손과 발을 쓰는 우리나라 운동",
+      "english": "taekwondo",
+      "pronunciation": "태권도",
+      "example_en": "Taekwondo is a great exercise.",
+      "example_ko": "태권도는 몸을 튼튼하게 해줘요."
+    },
+    {
+      "no": 10,
+      "category": "도덕/일상",
+      "korean": "행복",
+      "hanja_info": "다행 행(幸) · 복 복(福)",
+      "meaning": "마음이 아주 즐겁고 기쁜 상태",
+      "english": "happiness",
+      "pronunciation": "해피니스",
+      "example_en": "I wish you true happiness.",
+      "example_ko": "너의 행복을 진심으로 빌어."
+    }
+  ],
+  "script": "[00:00] 제이 삼촌: 우리 왕자, 공주들 좋은 아침~ 오늘도 좋은 하루 만들기로 약속~!\n\n한별 선생님: 안녕, 친구들! 벌써 12월 24일, 크리스마스 이브예요. 오늘은 춥진 않지만 미세먼지가 있으니 조심해야 해요.\n\n[01:30] 제이 삼촌: 요즘 경제 뉴스를 보면 '이자' 때문에 힘든 분들이 많대요. 여기서 '이자'는 돈을 빌린 대가로 내는 추가 돈을 말해요. '이자(利者)'는 이로울 리, 놈 자를 써요. 돈이 이롭게 돌아다니게 하는 대가죠. \n\n한별 선생님: 맞아요. 또 기업들이 이익을 주주에게 나눠주는 '환원' 정책도 화제예요. '환원(還源)'은 돌아올 환, 근원 원을 써요. 원래 자리로 다시 돌려준다는 뜻이죠. 'return'이라고 해요.\n\n[03:00] 제이 삼촌: 요즘 병원 소식도 많은데요, 큰 병원들을 '지정'한다는 뉴스가 있어요. '지정(指定)'은 가리킬 지, 정할 정! 여럿 중 딱 하나를 고르는 거예요. 'designation'이라고 하죠.\n\n한별 선생님: 그리고 미국과 중국의 무역 다툼도 뉴스에 자주 나와요. '통제(統制)'라는 단어가 나오는데, 거느릴 통, 절제할 제를 써요. 함부로 하지 못하게 꽉 막는 걸 말해요. 영어로는 'control'!\n\n[04:30] 제이 삼촌: 그리고 대학가에선 '탄핵'과 '규탄'이라는 단어가 보여요. '탄핵(彈劾)'은 높은 사람의 잘못을 묻는 거고, '규탄(糾彈)'은 꾸짖을 규, 탄핵할 탄! 잘못을 크게 꾸짖는 거예요.\n\n한별 선생님: 요즘 AI 기술이 참 신기해요. '신기능(新機能)'이 계속 나오거든요. 새로울 신, 틀 기, 능력 능! 기계가 가진 새로운 재주예요. 이걸 '조사(査)'할 때도 참 꼼꼼히 보죠. 살필 조, 조사할 사! 영어로는 'investigation'이라고 해요.\n\n[06:00] 제이 삼촌: 참, 어른들이 요즘 '태권도'를 다시 많이 배운대요. '태권도(跆拳道)'는 손과 발을 쓰는 우리 전통 운동이죠. 참 멋진 우리 문화예요.\n\n한별 선생님: 마지막으로 '행복(幸福)'! 다행 행, 복 복. 마음이 기쁜 상태를 말해요. 우리 친구들 오늘 정말 행복했으면 좋겠어요.\n\n[07:30] 제이 삼촌: 이제 우리 머릿속에 쏙쏙 넣어볼까요? 1번부터 10번까지 빠르게 복습해요!\n\n한별 선생님: 1번 이자(interest), 2번 환원(return), 3번 지정(designation), 4번 통제(control), 5번 탄핵(impeachment), 6번 규탄(condemnation), 7번 신기능(new feature), 8번 조사(investigation), 9번 태권도(taekwondo), 10번 행복(happiness)! 와 정말 빠르다!\n\n[09:00] 제이 삼촌: 오늘의 미션 낱말카드로 내 머리속에 저장~ 오늘 하루도 우리 친구들 서로 존중하며 멋지게 보내요! 안녕!"
+}

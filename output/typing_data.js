@@ -1,10 +1,128 @@
 // One★_Js 아침 10분 타자연습 자동 생성 누적 데이터 (수동 편집 불필요)
 window.ONESTAR_TYPING_ARCHIVE = {
   "trademark": "One★_Js",
-  "updated_at": "2026-12-23 06:20:55",
-  "total_days": 14,
-  "total_words": 140,
+  "updated_at": "2026-12-24 06:18:36",
+  "total_days": 15,
+  "total_words": 150,
   "days": [
+    {
+      "id": "20261224",
+      "date": "2026년 12월 24일",
+      "pdf_path": "output/20261224_wordcards_10x10.pdf",
+      "script_path": "output/20261224_youtube_script.txt",
+      "cards": [
+        {
+          "no": 1,
+          "category": "경제/트렌드",
+          "korean": "이자",
+          "hanja_info": "갚을 이(利) · 놈 자(者)",
+          "meaning": "돈을 빌린 대가로 내는 추가 금액",
+          "english": "Interest",
+          "pronunciation": "인터레스트",
+          "example_en": "You pay interest when you borrow money.",
+          "example_ko": "돈을 빌리면 이자를 내야 해요."
+        },
+        {
+          "no": 2,
+          "category": "경제/트렌드",
+          "korean": "환원",
+          "hanja_info": "돌아올 환(還) · 근원 원(源)",
+          "meaning": "원래 있던 자리나 상태로 되돌림",
+          "english": "Return",
+          "pronunciation": "리턴",
+          "example_en": "The company gave a return to shareholders.",
+          "example_ko": "회사가 주인에게 이익을 돌려주었어요."
+        },
+        {
+          "no": 3,
+          "category": "공동사회",
+          "korean": "지정",
+          "hanja_info": "가리킬 지(指) · 정할 정(定)",
+          "meaning": "여럿 중에서 딱 하나를 골라 정함",
+          "english": "Designation",
+          "pronunciation": "데지그네이션",
+          "example_en": "The hospital got a special designation.",
+          "example_ko": "그 병원은 특별한 곳으로 정해졌어요."
+        },
+        {
+          "no": 4,
+          "category": "공동사회",
+          "korean": "통제",
+          "hanja_info": "거느릴 통(統) · 절제할 제(制)",
+          "meaning": "함부로 하지 못하게 꽉 묶어 막음",
+          "english": "Control",
+          "pronunciation": "컨트롤",
+          "example_en": "They have strict export control laws.",
+          "example_ko": "물건을 보내는 것을 엄격히 막아요."
+        },
+        {
+          "no": 5,
+          "category": "도덕/일상",
+          "korean": "탄핵",
+          "hanja_info": "탄핵할 탄(彈) · 탄핵할 핵(劾)",
+          "meaning": "나쁜 일을 한 높은 사람을 벌함",
+          "english": "Impeachment",
+          "pronunciation": "임피치먼트",
+          "example_en": "They called for his impeachment.",
+          "example_ko": "사람들이 그를 그만두게 하려 해요."
+        },
+        {
+          "no": 6,
+          "category": "도덕/일상",
+          "korean": "규탄",
+          "hanja_info": "꾸짖을 규(糾) · 탄핵할 탄(彈)",
+          "meaning": "잘못을 크게 꾸짖고 나무람",
+          "english": "Condemnation",
+          "pronunciation": "콘뎀네이션",
+          "example_en": "People gathered for condemnation.",
+          "example_ko": "잘못을 따지기 위해 모였어요."
+        },
+        {
+          "no": 7,
+          "category": "트렌드/일상",
+          "korean": "신기능",
+          "hanja_info": "새 신(新) · 기틀 기(機) · 능력 능(能)",
+          "meaning": "새롭게 만들어진 아주 특별한 재주",
+          "english": "New feature",
+          "pronunciation": "뉴 피처",
+          "example_en": "This AI has a cool new feature.",
+          "example_ko": "이 기계엔 새로운 재주가 있어요."
+        },
+        {
+          "no": 8,
+          "category": "트렌드/일상",
+          "korean": "조사",
+          "hanja_info": "살필 조(査) · 조사할 사(査)",
+          "meaning": "무슨 일인지 자세히 살펴보는 것",
+          "english": "Investigation",
+          "pronunciation": "인베스티게이션",
+          "example_en": "The police started an investigation.",
+          "example_ko": "경찰이 자세히 살펴보고 있어요."
+        },
+        {
+          "no": 9,
+          "category": "공동사회",
+          "korean": "태권도",
+          "hanja_info": "클 태(太) · 주먹 권(拳) · 길 도(道)",
+          "meaning": "손과 발을 쓰는 우리나라 운동",
+          "english": "Taekwondo",
+          "pronunciation": "태권도",
+          "example_en": "Taekwondo is a great exercise.",
+          "example_ko": "태권도는 몸을 튼튼하게 해줘요."
+        },
+        {
+          "no": 10,
+          "category": "도덕/일상",
+          "korean": "행복",
+          "hanja_info": "다행 행(幸) · 복 복(福)",
+          "meaning": "마음이 아주 즐겁고 기쁜 상태",
+          "english": "Happiness",
+          "pronunciation": "해피니스",
+          "example_en": "I wish you true happiness.",
+          "example_ko": "너의 행복을 진심으로 빌어."
+        }
+      ]
+    },
     {
       "id": "20261223",
       "date": "2026년 12월 23일",
