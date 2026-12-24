@@ -147,7 +147,17 @@
     "신기능",
     "조사",
     "태권도",
-    "행복"
+    "행복",
+    "열풍",
+    "기간",
+    "노후",
+    "복지",
+    "한파",
+    "눈사람",
+    "정직",
+    "반성",
+    "기부",
+    "자랑"
   ],
   "english": [
     "symptom",
@@ -298,6 +308,16 @@
     "new feature",
     "investigation",
     "taekwondo",
-    "happiness"
+    "happiness",
+    "craze",
+    "period",
+    "retirement",
+    "welfare",
+    "cold wave",
+    "snowman",
+    "honesty",
+    "reflection",
+    "donation",
+    "pride"
   ]
 }

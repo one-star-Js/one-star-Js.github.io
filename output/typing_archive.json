@@ -1,9 +1,127 @@
 {
   "trademark": "One★_Js",
-  "updated_at": "2026-12-24 06:18:36",
-  "total_days": 15,
-  "total_words": 150,
+  "updated_at": "2026-12-25 06:19:50",
+  "total_days": 16,
+  "total_words": 160,
   "days": [
+    {
+      "id": "20261225",
+      "date": "2026년 12월 25일",
+      "pdf_path": "output/20261225_wordcards_10x10.pdf",
+      "script_path": "output/20261225_youtube_script.txt",
+      "cards": [
+        {
+          "no": 1,
+          "category": "트렌드",
+          "korean": "열풍",
+          "hanja_info": "더울 열(熱) · 바람 풍(風)",
+          "meaning": "아주 강하고 뜨거운 유행",
+          "english": "Craze",
+          "pronunciation": "크레이즈",
+          "example_en": "This dessert is a huge craze now.",
+          "example_ko": "이 디저트는 엄청난 열풍이에요."
+        },
+        {
+          "no": 2,
+          "category": "트렌드",
+          "korean": "기간",
+          "hanja_info": "기약할 기(期) · 사이 간(間)",
+          "meaning": "일이 진행되는 시간",
+          "english": "Period",
+          "pronunciation": "피리어드",
+          "example_en": "The craze lasted for a short period.",
+          "example_ko": "그 열풍은 짧은 기간만 갔어요."
+        },
+        {
+          "no": 3,
+          "category": "공동사회",
+          "korean": "노후",
+          "hanja_info": "늙을 노(老) · 뒤 후(後)",
+          "meaning": "나이 들어 편히 쉬는 삶",
+          "english": "Retirement",
+          "pronunciation": "리타이어먼트",
+          "example_en": "Prepare well for your retirement.",
+          "example_ko": "너의 노후를 멋지게 준비해봐."
+        },
+        {
+          "no": 4,
+          "category": "공동사회",
+          "korean": "복지",
+          "hanja_info": "복 복(福) · 복 지(祉)",
+          "meaning": "편안하고 행복한 생활",
+          "english": "Welfare",
+          "pronunciation": "웰페어",
+          "example_en": "The country supports elderly welfare.",
+          "example_ko": "나라는 어르신 복지를 도와줘요."
+        },
+        {
+          "no": 5,
+          "category": "일상",
+          "korean": "한파",
+          "hanja_info": "찬 기운 한(寒) · 물결 파(波)",
+          "meaning": "엄청나게 차가운 날씨",
+          "english": "Cold wave",
+          "pronunciation": "콜드 웨이브",
+          "example_en": "A severe cold wave is coming.",
+          "example_ko": "강력한 한파가 찾아왔어요."
+        },
+        {
+          "no": 6,
+          "category": "일상",
+          "korean": "눈사람",
+          "hanja_info": "[순우리말]",
+          "meaning": "눈을 뭉쳐 만든 사람",
+          "english": "Snowman",
+          "pronunciation": "스노우맨",
+          "example_en": "Let us build a cute snowman.",
+          "example_ko": "우리 귀여운 눈사람을 만들자."
+        },
+        {
+          "no": 7,
+          "category": "도덕",
+          "korean": "정직",
+          "hanja_info": "바를 정(正) · 곧을 직(直)",
+          "meaning": "거짓 없이 바른 마음",
+          "english": "Honesty",
+          "pronunciation": "아니스티",
+          "example_en": "Honesty is the best policy.",
+          "example_ko": "정직한 마음이 제일 중요해요."
+        },
+        {
+          "no": 8,
+          "category": "도덕",
+          "korean": "반성",
+          "hanja_info": "돌이킬 반(反) · 살필 성(省)",
+          "meaning": "내 행동을 돌아보는 일",
+          "english": "Reflection",
+          "pronunciation": "리플렉션",
+          "example_en": "He showed deep self-reflection.",
+          "example_ko": "그는 깊이 반성하고 있어요."
+        },
+        {
+          "no": 9,
+          "category": "트렌드",
+          "korean": "기부",
+          "hanja_info": "부칠 기(寄) · 줄 부(附)",
+          "meaning": "좋은 일에 물건을 줌",
+          "english": "Donation",
+          "pronunciation": "도네이션",
+          "example_en": "Making a donation makes me happy.",
+          "example_ko": "기부를 하면 마음이 따뜻해요."
+        },
+        {
+          "no": 10,
+          "category": "트렌드",
+          "korean": "자랑",
+          "hanja_info": "[순우리말]",
+          "meaning": "뽐내고 싶고 기쁜 마음",
+          "english": "Pride",
+          "pronunciation": "프라이드",
+          "example_en": "It is something to take pride in.",
+          "example_ko": "정말 자랑스러운 일이에요."
+        }
+      ]
+    },
     {
       "id": "20261224",
       "date": "2026년 12월 24일",
