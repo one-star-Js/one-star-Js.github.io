@@ -157,7 +157,17 @@
     "정직",
     "반성",
     "기부",
-    "자랑"
+    "자랑",
+    "바람",
+    "취소",
+    "고립",
+    "관계",
+    "저축",
+    "예산",
+    "도전",
+    "의지",
+    "농부",
+    "양심"
   ],
   "english": [
     "symptom",
@@ -318,6 +328,16 @@
     "honesty",
     "reflection",
     "donation",
-    "pride"
+    "pride",
+    "wind",
+    "cancellation",
+    "isolation",
+    "relationship",
+    "deposit",
+    "budget",
+    "challenge",
+    "will",
+    "farmer",
+    "conscience"
   ]
 }
